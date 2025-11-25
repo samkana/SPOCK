@@ -1,0 +1,185 @@
+﻿@{
+    Layout = null;
+}
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Form</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="login-container">
+        <span id="spninvalidcred" style="color:red"></span>
+
+        <form id="loginForm">
+            <h2>Login</h2>
+            <div class="input-group">
+                <label for="username">Username</label>
+                <input type="text" id="username" placeholder="Enter your username">
+                <span class="validation-icon" id="username-icon"></span>
+            </div>
+            <div class="input-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" placeholder="Enter your password">
+                <span class="validation-icon" id="password-icon"></span>
+            </div>
+            <button id="btnLogin">Login</button>
+        </form>
+    </div>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
+
+<style type="text/css">
+    /* styles.css */
+    body {
+        font-family: Arial, sans-serif;
+        background-color: #f4f4f9;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        margin: 0;
+    }
+
+    .login-container {
+        background: #fff;
+        padding: 20px;
+        border-radius: 8px;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        width: 300px;
+    }
+
+    h2 {
+        text-align: center;
+        margin-bottom: 20px;
+    }
+
+    .input-group {
+        margin-bottom: 15px;
+        position: relative;
+    }
+
+    label {
+        display: block;
+        margin-bottom: 5px;
+        font-weight: bold;
+    }
+
+    input {
+        width: 100%;
+        padding: 10px;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+        font-size: 14px;
+    }
+
+        input:focus {
+            border-color: #007bff;
+            outline: none;
+        }
+
+    .validation-icon {
+        position: absolute;
+        right: 10px;
+        top: 35px;
+        font-size: 18px;
+    }
+
+    button {
+        width: 100%;
+        padding: 10px;
+        background-color: #007bff;
+        color: #fff;
+        border: none;
+        border-radius: 4px;
+        font-size: 16px;
+        cursor: pointer;
+    }
+
+        button:hover {
+            background-color: #0056b3;
+        }
+</style>
+<script type="text/javascript">
+    
+    function navigateToPage() {
+        window.location.href = '/Home/Index';
+    }
+    // script.js
+    $(document).ready(function () {
+
+        function validateInputusername(input, icon) {
+            if ($(input).val().trim() === "") {
+                $(icon).text("❌").css("color", "red");
+                $('#username').css('border-color', 'red');
+
+            } else {
+                $(icon).text("✔️").css("color", "green");
+                $('#username').css('border-color', 'green');
+            }
+        }
+        function validateInputPassword(input, icon) {
+            if ($(input).val().trim() === "") {
+                $(icon).text("❌").css("color", "red");
+                $('#password').css('border-color', 'red');
+
+            } else {
+                $(icon).text("✔️").css("color", "green");
+                $('#password').css('border-color', 'green');
+            }
+        }
+
+        $("#username").on("input", function () {
+            validateInputusername(this, "#username-icon");
+        });
+
+        $("#password").on("input", function () {
+            validateInputPassword(this, "#password-icon");
+        });
+
+        $("#btnLogin").on("click", function (e) {
+            e.preventDefault();
+            validateInputusername("#username", "#username-icon");
+            validateInputusername("#password", "#password-icon");
+
+            //if ($("#username").val().trim() && $("#password").val().trim()) {
+            //    //alert("Login successful!");
+            //} else {
+            //    //alert("Please fill in all fields.");
+            //}
+
+            var userid = $("#username").val();
+            var password = $("#password").val();
+
+            $.ajax({
+                url: '/LoginNew/ValidateUser', // Controller/Action
+                type: 'POST',
+                data: { id: userid, Password: password },
+                success: function (response) {
+                    if (response === "1") {
+                        const username = $('#username').val();
+                        localStorage.setItem('username', username); // Save value to
+                        window.location.href = '/Home/Index';
+                       // alert(response);
+                    } else {
+                        $("#spninvalidcred").text('Invalid UserName and Password');
+                        //alert(response);
+                    }
+                },
+                error: function (xhr, status, error) {
+                    console.error("Error: " + error);
+                }
+            });
+
+
+        });
+    });
+
+</script>

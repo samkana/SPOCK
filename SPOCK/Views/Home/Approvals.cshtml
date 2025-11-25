@@ -1,0 +1,197 @@
+﻿@{
+    ViewBag.Title = "Requests";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container mt-4">
+    <h2 class="mb-4 text-center">✨ Pending Requests ✨</h2>
+
+    <!-- Spinner -->
+    <div id="loadingSpinner" class="text-center my-5" style="display:none;">
+        <div class="spinner-border text-primary" role="status" style="width:3rem; height:3rem;">
+            <span class="visually-hidden">Loading...</span>
+        </div>
+        <p class="mt-2">Loading requests...</p>
+    </div>
+
+    <div class="row" id="cardsContainer">
+        <!-- Cards will be inserted dynamically -->
+    </div>
+</div>
+
+<!-- Toast Container -->
+<div class="position-fixed top-0 end-0 p-3" style="z-index: 1050;">
+    <div id="actionToast" class="toast align-items-center text-white bg-success border-0" role="alert" aria-live="assertive" aria-atomic="true">
+        <div class="d-flex">
+            <div class="toast-body" id="toastMessage">
+                Action successful!
+            </div>
+            <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+        </div>
+    </div>
+</div>
+
+<style>
+    .request-card {
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+        transition: transform 0.2s ease-in-out, box-shadow 0.2s;
+    }
+
+        .request-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 16px rgba(0,0,0,0.15);
+        }
+
+    .card-even {
+        background-color: #ffffff;
+    }
+
+    .card-odd {
+        background-color: #f8f9fa;
+    }
+
+    .card-header {
+        font-weight: 600;
+        font-size: 1.1rem;
+        background: linear-gradient(90deg, #007bff, #0056b3);
+        color: white;
+        padding: 0.75rem 1rem;
+    }
+
+    .status-badge {
+        font-size: 0.75rem;
+        padding: 0.25rem 0.6rem;
+        border-radius: 12px;
+    }
+
+    .status-pending {
+        background-color: #ffc107;
+        color: #212529;
+    }
+
+    .status-approved {
+        background-color: #28a745;
+        color: white;
+    }
+
+    .status-rejected {
+        background-color: #dc3545;
+        color: white;
+    }
+
+    .card-body {
+        padding: 1rem;
+    }
+
+    textarea {
+        border-radius: 8px;
+        resize: none;
+    }
+</style>
+
+@section Scripts {
+    <script>
+        $(document).ready(function () {
+            loadRequests();
+        });
+
+        function loadRequests() {
+            $("#loadingSpinner").show();
+            $("#cardsContainer").hide();
+
+            $.ajax({
+                url: '@Url.Action("GetRequests", "Home")',
+                type: 'GET',
+                success: function (data) {
+                    $("#cardsContainer").empty();
+
+                    if (data.length === 0) {
+                        $("#cardsContainer").html("<p class='text-muted text-center'>No requests available.</p>");
+                    }
+
+                    $.each(data, function (index, item) {
+                        let cardClass = (index % 2 === 0) ? "card-even" : "card-odd";
+                        let statusClass = "status-pending";
+                        if (item.Status === "Approved") statusClass = "status-approved";
+                        if (item.Status === "Rejected") statusClass = "status-rejected";
+
+                        let cardHtml = `
+                            <div class="col-lg-4 col-md-6 col-sm-12 mb-4 card-wrapper" id="cardWrapper_${item.Id}" style="display:none;">
+                                <div class="card request-card ${cardClass} h-100">
+                                    <div class="card-header d-flex justify-content-between align-items-center">
+                                        <span>${item.Title}</span>
+                                        <span id="statusBadge_${item.Id}" class="status-badge ${statusClass}">
+                                            ${item.Status}
+                                        </span>
+                                    </div>
+                                    <div class="card-body">
+                                        <p><strong>ID:</strong> ${item.Id}</p>
+                                        <p><strong>Description:</strong> ${item.Description}</p>
+                                        <textarea class="form-control mb-3"
+                                                  id="comments_${item.Id}"
+                                                  placeholder="Enter comments..."
+                                                  oninput="toggleButtons(${item.Id})"></textarea>
+                                        <div class="d-flex justify-content-between">
+                                            <button id="approveBtn_${item.Id}"
+                                                    class="btn btn-success btn-sm rounded-pill px-3"
+                                                    onclick="submitAction(${item.Id}, 'Approved')"
+                                                    disabled>✅ Approve</button>
+
+                                            <button id="rejectBtn_${item.Id}"
+                                                    class="btn btn-danger btn-sm rounded-pill px-3"
+                                                    onclick="submitAction(${item.Id}, 'Rejected')"
+                                                    disabled>❌ Reject</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        `;
+
+                        $("#cardsContainer").append(cardHtml);
+                        $("#cardWrapper_" + item.Id).fadeIn(500);
+                    });
+
+                    $("#loadingSpinner").hide();
+                    $("#cardsContainer").show();
+                },
+                error: function () {
+                    $("#loadingSpinner").hide();
+                    $("#cardsContainer").html("<p class='text-danger text-center'>⚠️ Error loading requests.</p>");
+                }
+            });
+        }
+
+        function toggleButtons(id) {
+            let comments = $("#comments_" + id).val().trim();
+            $("#approveBtn_" + id).prop("disabled", comments.length === 0);
+            $("#rejectBtn_" + id).prop("disabled", comments.length === 0);
+        }
+
+        function submitAction(id, action) {
+            let comments = $("#comments_" + id).val().trim();
+            if (!comments) return;
+
+            $.ajax({
+                url: '@Url.Action("UpdateStatus", "Home")',
+                type: 'POST',
+                data: { id: id, actionType: action, comments: comments },
+                success: function () {
+                    // Fade out and remove the card
+                    $("#cardWrapper_" + id).fadeOut(500, function() { $(this).remove(); });
+
+                    // Show toast
+                    let message = `Request ${action} successfully!`;
+                    $("#toastMessage").text(message);
+                    let toastEl = document.getElementById('actionToast');
+                    let bsToast = new bootstrap.Toast(toastEl);
+                    bsToast.show();
+                },
+                error: function () {
+                    alert("Error while updating request.");
+                }
+            });
+        }
+    </script>
+}

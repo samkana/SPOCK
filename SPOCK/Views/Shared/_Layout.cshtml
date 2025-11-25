@@ -1,0 +1,87 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewBag.Title - My ASP.NET Application</title>
+    @Styles.Render("~/Content/css")
+    @Scripts.Render("~/bundles/modernizr")
+
+    <script src="https://cdn.jsdelivr.net/npm/jalert/dist/jAlert.min.js"></script>
+
+    <link href="~/Content/sidebar.css" rel="stylesheet" />
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.datatables.net/1.10.21/js/jquery.dataTables.min.js"></script>
+    <link rel="stylesheet" href="https://cdn.datatables.net/1.10.21/css/jquery.dataTables.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.5.2/dist/js/bootstrap.bundle.min.js"></script>
+    @*<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+        <script src="~/Scripts/pqgrid/pqgrid.min.js"></script>
+        <link href="~/Scripts/pqgrid/pqgrid.min.css" rel="stylesheet" />*@
+</head>
+<body>
+    <div class="navbar navbar-inverse navbar-fixed-top sidebar-navbar-inverse">
+        <div class="container sidebar-navbar-container">
+            <div class="navbar-header">
+                <button type="button" class="navbar-toggle" data-toggle="collapse" data-target=".navbar-collapse">
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                </button>
+                @Html.ActionLink("Spock", "Index", "Home", new { area = "" }, new { @class = "navbar-brand" })
+
+            </div>
+
+            @*<div class="navbar-collapse collapse">
+                    <ul class="nav navbar-nav">
+                        <li>@Html.ActionLink("Home", "Index", "Home")</li>
+                        <li>@Html.ActionLink("About", "About", "Home")</li>
+                        <li>@Html.ActionLink("Contact", "Contact", "Home")</li>
+                    </ul>
+                </div>*@
+        </div>
+    </div>
+    @*<div style="display: inline-block; text-align: right; width: 100%;background-color:lightblue">
+        <button onclick="signOut()">Sign Out</button>
+    </div>*@
+    <div class="user-info">
+        <span style="color: #1e3c72; font-weight:700" id="spnuserid"></span>
+        <button class="btn mt-3" style="background: linear-gradient(180deg, #1e3c72, #2a5298); color:white" onclick="signOut()">Logout</button>
+    </div>
+    <div class="sidebar-layout">
+
+        <div class="sidebar-aside-content">
+            <!-- Content of sidebar -->
+            <ul class="sidebar-nav">
+                <li>@Html.ActionLink("My Tasks", "Index", "Home")</li>
+                @*<li>@Html.ActionLink("About", "About", "Home")</li>
+                    <li>@Html.ActionLink("Contact", "Contact", "Home")</li>
+                    <li>@Html.ActionLink("Services", "Contact", "Home")</li>*@
+            </ul>
+            <div id="masterdiv" class="sidebar">
+
+            </div>
+        </div>
+
+        <div class="container body-content sidebar-body-content">
+            @RenderBody()
+            @*<hr />
+                <footer>
+                    <p>&copy; @DateTime.Now.Year - My ASP.NET Application</p>
+                </footer>*@
+        </div>
+
+    </div>
+
+    @*@Scripts.Render("~/bundles/jquery")*@
+    @Scripts.Render("~/bundles/bootstrap")
+    @RenderSection("scripts", required: false)
+
+</body>
+</html>
+<script type="text/javascript">
+    function signOut() {
+        // Example: Redirect to a sign-out page or perform sign-out logic
+        // alert("You have been signed out!");
+        window.location.href = "/LoginNew/Index"; // Replace with your logout URL
+    }
+</script>

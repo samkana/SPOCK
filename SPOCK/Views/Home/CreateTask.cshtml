@@ -1,0 +1,3035 @@
+﻿
+    <!-- CSS files-->
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css" integrity="sha384-BVYiiSIFeK1dGmJRAkycuHAHRg32OmUcww7on3RYdg4Va+PmSTsz/K68vbdEjh4u" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap-theme.min.css" integrity="sha384-rHyoN1iRsVXV4nD0JutlnGaslCJuC7uwjduW9SVrLvRYooPp2bWYgmgJQIXwl/Sp" crossorigin="anonymous">
+
+    <!-- page content -->
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tabs Design</title>
+    <style>
+        .disabled {
+            pointer-events: none;
+            opacity: 0.4;
+        }
+        .checkbox-container {
+            display: flex;
+            align-items: center;
+            gap: 8px; /* Adjust spacing between checkbox and label */
+        }
+        .save {
+            display: none;
+        }
+        .shadow-box {
+            width: 1019px;
+            height: 380px;
+            background-color: #f0f0f0;
+            border-radius: 10px; /* Optional: for rounded corners */
+            box-shadow: 10px 10px 15px rgba(0, 0, 0, 0.3); /* Horizontal, Vertical, Blur, Spread, Color */
+        }
+
+        table {
+           /* width: 50%;*/
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+
+        th, td {
+            border: 0px solid #ddd;
+            padding: 5px;
+            text-align: center;
+        }
+
+        th {
+            background-color: #f4f4f4;
+        }
+
+        button {
+            padding: 5px 10px;
+            cursor: pointer;
+        }
+
+        .searchedvalue {
+            width: 90%;
+            padding: 12px;
+            border: none;
+            border-radius: 10px;
+            background: rgba(255,255,255,0.2);
+            box-shadow: 0 4px 25px rgba(0,0,0,0.1);
+            backdrop-filter: blur(10px);
+            font-size: 16px;
+            color: #333;
+            transition: background 0.3s ease,box-shadow 0.3s ease;
+        }
+
+        .select {
+           /* width: 100%;*/
+            padding: 12px;
+            border: none;
+            border-radius: 10px;
+            background: rgba(255,255,255,0.2);
+            box-shadow: 0 4px 25px rgba(0,0,0,0.1);
+            backdrop-filter: blur(10px);
+            font-size: 16px;
+            color: #333;
+            transition: background 0.3s ease,box-shadow 0.3s ease;
+        }
+
+        .row {
+            display: flex;
+            align-items: center;
+            margin-top: 20px;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+
+        .tabs {
+            display: flex;
+            border-bottom: 2px solid #ccc;
+            margin-bottom: 20px;
+        }
+
+        .tab {
+            padding: 10px 20px;
+            cursor: pointer;
+            border: 1px solid #ccc;
+            border-bottom: none;
+            background-color: #f9f9f9;
+            margin-right: 5px;
+            transition: background-color 0.3s ease;
+        }
+
+            .tab:hover {
+                background-color: #e0e0e0;
+            }
+
+            .tab.active {
+                background-color: #fff;
+                font-weight: bold;
+                border-bottom: 2px solid white;
+            }
+
+        .tab-content {
+            display: none;
+            padding: 20px;
+            border: 1px solid #ccc;
+            background-color: #fff;
+        }
+
+            .tab-content.active {
+                display: block;
+            }
+
+        .textarea {
+            width: 90%;
+            height: 130px;
+            padding: 10px;
+            font-size: 16px;
+            font-family: Arial, sans-serif;
+            border: 2px solid #ccc;
+            border-radius: 5px;
+            resize: vertical; /* Allow resizing only vertically */
+        }
+
+        textarea:focus {
+            border-color: #007BFF; /* Highlight border on focus */
+            outline: none;
+            box-shadow: 0 0 5px rgba(0, 123, 255, 0.5);
+        }
+        #spinner {
+      display: none;
+      width: 50px;
+      height: 50px;
+      border: 5px solid #f3f3f3;
+      border-top: 5px solid #3498db;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+    }
+    @*@keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }*@
+    </style>
+    <style type="text/css">
+
+            /*//layout css*/
+            .a {
+                color: white;
+                font-weight: 700;
+                cursor: pointer;
+            }
+
+            .sidebar-menu li {
+                padding: 12px 15px;
+                margin-bottom: 8px;
+                border-radius: 6px;
+                cursor: pointer;
+                transition: background 0.3s ease, transform 0.1s ease;
+            }
+
+                .sidebar-menu li:hover {
+                    background: rgba(255, 255, 255, 0.15);
+                    transform: scale(1.02);
+                }
+
+                .sidebar-menu li.active {
+                    background: rgba(255, 255, 255, 0.25);
+                    font-weight: 600;
+                }
+
+            .sidebar {
+                position: fixed;
+                left: 0;
+                top: 0;
+                width: 240px;
+                height: 100vh;
+                background: linear-gradient(180deg, #1e3c72, #2a5298); /* nice blue gradient */
+                color: #fff;
+                display: flex;
+                flex-direction: column;
+                align-items: start;
+                padding: 20px;
+                box-shadow: 4px 0 10px rgba(0, 0, 0, 0.2);
+                font-family: 'Poppins', sans-serif;
+            }
+            /* Background overlay */
+            .overlay {
+                display: none; /* Hidden by default */
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background: rgba(0, 0, 0, 0.5);
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                z-index: 9999;
+            }
+
+            /* Popup box */
+            .popup {
+                position: relative;
+                background: #fff;
+                padding: 30px 25px 25px;
+                border-radius: 12px;
+                width: 350px;
+                box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+                text-align: center;
+                animation: fadeIn 0.3s ease;
+            }
+
+            /* Smooth entrance animation */
+            @@keyframes fadeIn {
+                from {
+                    transform: scale(0.9);
+                    opacity: 0;
+                }
+
+                to {
+                    transform: scale(1);
+                    opacity: 1;
+                }
+            }
+
+            /* Close button (top right) */
+            .closeBtn {
+                position: absolute;
+                top: 8px;
+                right: 10px;
+                background: none;
+                border: none;
+                font-size: 22px;
+                font-weight: bold;
+                color: #333;
+                cursor: pointer;
+            }
+
+                .closeBtn:hover {
+                    color: red;
+                }
+
+            /* Textbox */
+            #fileName {
+                width: 100%;
+                padding: 10px;
+                border: 1px solid #ccc;
+                border-radius: 6px;
+                margin-top: 15px;
+                font-size: 15px;
+            }
+
+            /* Save button */
+            #popupSaveBtn {
+                margin-top: 20px;
+                background: #007bff;
+                color: white;
+                border: none;
+                padding: 10px 20px;
+                border-radius: 6px;
+                cursor: pointer;
+                font-size: 15px;
+                transition: background 0.2s ease;
+            }
+
+                #popupSaveBtn:hover {
+                    background: #0056b3;
+                }
+
+            /* Demo button */
+            #openPopupBtn {
+                margin: 40px;
+                padding: 10px 15px;
+            }
+
+            @@keyframes fadeIn {
+                from {
+                    opacity: 0;
+                    transform: scale(0.95);
+                }
+
+                to {
+                    opacity: 1;
+                    transform: scale(1);
+                }
+            }
+
+            .popup input {
+                width: 100%;
+                padding: 8px;
+                margin: 10px 0 15px;
+                border-radius: 6px;
+                border: 1px solid #ccc;
+            }
+
+            .popup button {
+                background-color: #28a745;
+                color: white;
+                border: none;
+                padding: 8px 20px;
+                border-radius: 6px;
+                cursor: pointer;
+            }
+
+                .popup button:hover {
+                    background-color: #218838;
+                }
+
+            .left-section {
+                display: flex;
+                align-items: center;
+                gap: 10px;
+            }
+
+            @@media (max-width: 600px) {
+                .rowDiv {
+                    flex-direction: column;
+                    align-items: stretch;
+                }
+
+                .icon-btn {
+                    width: 100%;
+                }
+            }
+
+            .search-wrapper {
+                position: relative;
+                display: flex;
+                align-items: center;
+            }
+
+            .rowDiv select,
+            .rowDiv input[type="text"] {
+                padding: 8px 10px;
+                border: 1px solid #aaa;
+                border-radius: 6px;
+                font-size: 14px;
+                flex: 1; /* make inputs adapt evenly */
+                min-width: 120px;
+            }
+
+            .rowDiv input[type="text"] {
+                flex: 2; /* textbox a bit wider */
+            }
+
+            #mainContainer {
+                display: flex;
+                flex-direction: column;
+                gap: 15px;
+                max-width: 900px;
+                margin: 0 auto;
+            }
+
+            .rowDiv {
+                display: flex;
+                flex-wrap: wrap; /* allows wrapping on smaller screens */
+                align-items: center;
+                gap: 10px; /* spacing between elements */
+                padding: 12px;
+                border: 1px solid #ccc;
+                border-radius: 10px;
+                background-color: #fff;
+                box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            }
+
+            .selectnew {
+                height: 38px;
+                min-width: 150px;
+                border: 2px solid #1e3c72; /* linear-gradient(180deg, #1e3c72, #2a5298);*/
+                border-radius: 8px;
+                font-size: 14px;
+                padding: 0 10px;
+                background: white;
+            }
+
+            #imgsearch {
+                position: absolute;
+                right: 10px;
+                width: 18px;
+                height: 18px;
+                cursor: pointer;
+            }
+
+            .error {
+                border: 2px solid red;
+            }
+
+            .success {
+                border: 2px solid green;
+            }
+
+            .username {
+                font-size: 16px;
+                color: teal;
+            }
+
+            .logout-btn {
+                padding: 5px 10px;
+                font-size: 14px;
+                color: #fff;
+                background-color: #007bff;
+                border: none;
+                border-radius: 4px;
+                cursor: pointer;
+                transition: background-color 0.3s ease;
+            }
+
+                .logout-btn:hover {
+                    background-color: #0056b3;
+                }
+
+            .user-info {
+                display: flex;
+                align-items: center;
+                gap: 10px;
+                float: right;
+            }
+
+            #saveAsContainer {
+                display: none; /* Initially hidden */
+                margin-top: 10px;
+            }
+
+            #fileName {
+                font-family: Arial, sans-serif;
+                font-size: 14px;
+            }
+
+            .custom-select {
+                position: relative;
+                width: 250px;
+                margin-top: -18px;
+            }
+
+            .selectnew {
+                width: 30%;
+                height: 50px;
+                padding: 10px 15px;
+                border: 2px solid #1e3c72; /* linear-gradient(180deg, #1e3c72, #2a5298);*/
+                border-radius: 8px;
+                background-color: #fff;
+                color: #333;
+                font-size: 16px;
+                appearance: none;
+                cursor: pointer;
+                outline: none;
+                transition: border-color 0.3s ease;
+            }
+
+                .selectnew:hover {
+                    border-color: #4e47d6;
+                }
+
+                .selectnew:focus {
+                    border-color: #3b32b3;
+                    box-shadow: 0 0 5px rgba(59, 50, 179, 0.5);
+                }
+
+            .custom-select::after {
+                content: '▼';
+                position: absolute;
+                top: 50%;
+                right: 15px;
+                transform: translateY(-50%);
+                pointer-events: none;
+                color: #6c63ff;
+                font-size: 14px;
+            }
+
+            .button {
+                height: 3rem;
+                position: absolute;
+                top: 12.5rem;
+                right: 103rem;
+                transition: all .1s;
+                transition-delay: .1s;
+            }
+
+                .button:hover {
+                    cursor: pointer;
+                }
+
+            .searchButton {
+                width: 40px;
+                height: 36px;
+                border: 1px solid #9e0098;
+                background: #9e0098;
+                text-align: center;
+                color: #eeeeee;
+                border-radius: 0 5px 5px 0;
+                cursor: pointer;
+                font-size: 20px;
+            }
+
+            #search-container {
+                display: flex;
+                align-items: center;
+                gap: 10px;
+            }
+
+            .row {
+                display: flex;
+                align-items: center;
+                margin-top: 20px;
+            }
+
+            #container {
+                margin: 20px;
+            }
+
+            #dynamicContainer {
+                margin: 20px;
+            }
+
+            button {
+                margin-right: 5px;
+                cursor: pointer;
+            }
+
+            .search-box {
+                margin-right: 10px;
+                padding: 5px;
+            }
+
+            .searchedvalue {
+                width: 100%;
+                padding: 12px;
+                border: none;
+                border-radius: 10px;
+                background: rgba(255,255,255,0.2);
+                box-shadow: 0 4px 25px rgba(0,0,0,0.1);
+                backdrop-filter: blur(10px);
+                font-size: 16px;
+                color: #333;
+                transition: background 0.3s ease,box-shadow 0.3s ease;
+            }
+
+            .select {
+                width: 100%;
+                padding: 12px;
+                border: none;
+                border-radius: 10px;
+                background: rgba(255,255,255,0.2);
+                box-shadow: 0 4px 25px rgba(0,0,0,0.1);
+                backdrop-filter: blur(10px);
+                font-size: 16px;
+                color: #333;
+                transition: background 0.3s ease,box-shadow 0.3s ease;
+            }
+
+            .searchboxcss {
+                width: 440px;
+                height: 38px;
+                padding: 0 35px 0 12px;
+                border-radius: 8px;
+                border: 1px solid #ccc;
+                box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+                font-size: 14px;
+            }
+
+            .search-box input {
+                padding: 5px;
+                width: 150px;
+            }
+
+            button {
+                cursor: pointer;
+                padding: 5px;
+                border: none;
+                background-color: #f0f0f0;
+                border-radius: 5px;
+            }
+
+                button:hover {
+                    background-color: #dcdcdc;
+                }
+
+            /* input[type="text"] {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 10px;
+            background: rgba(255,255,255,0.2);
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            backdrop-filter: blur(10px);
+            font-size: 16px;
+            color: #333;
+            transition: background 0.3s ease,box-shadow 0.3s ease;
+        }*/
+
+            /*search boc css*/
+
+
+
+
+    </style>
+<body>
+
+    <div class="tabs">
+        <div class="tab active" data-tab="tab1">General</div>
+        <div class="tab" data-tab="tab2" style="display:none">Supplier Information</div>
+        <div class="tab" data-tab="tab3">Funding</div>
+        <div class="tab" data-tab="tab4">Add Docs/Notes</div>
+        <div class="tab" data-tab="tab5">Approvals</div>
+    </div>
+
+    <div id="tab1" class="tab-content active">
+
+        <div>
+            <!-- Row 1 -->
+            <div class="row mb-3">
+                <div class="col-md-4">
+                    <label for="dServiceArea">Searvice Area</label>
+                    <select class="select" id="dServiceArea">
+                        <option></option>
+                        <option>ADS                 </option>
+                        <option>BHCS                </option>
+                        <option>OCOO                </option>
+                        <option>OCA                 </option>
+                        <option>Director's Office   </option>
+                        <option>SEPH                </option>
+                        <option>CYF                 </option>
+
+                    </select>
+
+                </div>
+                <div class="col-md-4">
+                    <label for="txtConNumber">Contract Number</label>
+                    <input type="text" class="select" id="txtConNumber" placeholder="Enter Contract Number">
+                </div>
+                <div class="col-md-4">
+                    <label for="dConType">Contract Type</label>
+                    <select class="select" id="dConType">
+                        <option></option>
+                        <option>NotCostReimbu</option>
+                        <option>Reimburs</option>
+                    </select>
+                </div>
+                <div class="container mt-5">
+                    <label for="txtDateTtime">Request Execution :</label>
+                    <input type="datetime-local" id="txtDateTtime" class="select" name="appointment" required>
+                </div>
+
+
+            </div>
+            <div class="mb-3">
+                <label for="txtbDesc">Briefe Description</label>
+                <input type="text" class="searchedvalue" placeholder="Search..." id="txtbDesc" required />
+            </div>
+            <div class="mb-3">
+                <label for="txtExtDesc">Extended Description</label>
+                <input type="text" class="textarea" placeholder="Search..." id="txtExtDesc" required />
+            </div>
+            <div style="text-align:center; background-color:lightblue">
+                Supplier Information
+            </div>
+            <!-- Row 2 -->
+            <div class="row mb-3">
+                <div class="col-md-4">
+                    <label for="txtSupID">Supplier ID</label>
+                    <input type="text" class="searchedvalue" id="txtSupID" placeholder="Supplier ID">
+                </div>
+                <div class="col-md-4">
+                    <label for="txtSupName">Supplier Name</label>
+                    <input type="text" class="searchedvalue" id="txtSupName" placeholder="Supplier Name">
+                </div>
+                <div class="col-md-4">
+                    <label for="txtSupEmail">Supplier Email</label>
+                    <input type="text" class="searchedvalue" id="txtSupEmail" placeholder="Supplier Email">
+                </div>
+                <div class="col-md-4">
+                    <label for="txtSupAddress">Supplier Address</label>
+                    <input type="text" class="searchedvalue" id="txtSupAddress" placeholder="Supplier Address">
+                </div>
+            </div>
+            <div class="row mb-3">
+                <div class="col-md-4">
+                    <label for="txtSuFaxNumber">Supplier Fax Number</label>
+                    <input type="text" class="searchedvalue" id="txtSuFaxNumber" placeholder="Supplier ID">
+                </div>
+                <div class="col-md-4">
+                    <label for="txtContactTitle">Contact Title</label>
+                    <input type="text" class="searchedvalue" id="txtContactTitle" placeholder="Supplier Name">
+                </div>
+                <div class="col-md-4">
+                    <label for="txtContactPerson">Contact Person</label>
+                    <input type="text" class="searchedvalue" id="txtContactPerson" placeholder="Supplier Email">
+                </div>
+                <div class="col-md-4">
+                    <label for="txtContactPhno">Contact Phone Number</label>
+                    <input type="text" class="searchedvalue" id="txtContactPhno" placeholder="Supplier Address">
+                </div>
+            </div>
+            <div style="text-align:center; background-color:lightblue">
+                Requested Actions
+            </div>
+            <div style="display:flex">
+                <div id="divcontractactreq" class="shadow-box">
+
+                    <div class="checkbox-container">
+                        <input type="checkbox" id="checkbox1">
+                        <label for="checkbox1">Contract Action Request</label>
+                    </div>
+                    <table id="tblContractRequest" style="border: none; border-collapse: collapse;" class="disabled">
+                        <tr>
+                            <td><input type="checkbox" id="chkaddfunds"></td>
+                            <td><span id="spanAddFunds">Add Funds</span></td>
+
+                            <td><input type="checkbox" id="chktaskorder"></td>
+                            <td>
+                                <span id="spanTaskOrder">Task order</span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><input type="checkbox" id="chkrenewal"></td>
+                            <td>
+                                </<span id="spanRenewal">Renewal</span>
+                            </td>
+                            <td><input type="checkbox" id="chkclaim"></td>
+                            <td><span id="spanClaim">Claim</span></td>
+
+                        </tr>
+
+                        <tr>
+                            <td>
+                                <input type="checkbox" id="chkchangefundingcode">
+                            </td>
+                            <td><span id="spanchangefundingcode">Change <br />Funding<br /> Code</span></td>
+                            <td>
+                                <input type="checkbox" id="chkassignmentnamechange">
+                            </td>
+                            <td><span id="AssignmentNameChange">Assignment/ <br /> Name Change</span></td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <input type="checkbox" id="chkinflationaryadj">
+                            </td>
+                            <td>
+                                <span id="spanInflationaryAdj">Inflationary <br /> Adjustment</span>
+                            </td>
+                            <td>
+                                <input type="checkbox" id="chkbudgtmodification">
+                            </td>
+                            <td>
+                                <span id="spanBudgetModification">Budget <br /> Modification</span>
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td> <input type="checkbox" id="chkopensolicitationratechange"></td>
+                            <td><span id="spanopensolicitation">Open <br />Solicitation<br /> rate change</span></td>
+                            <td><input type="checkbox" id="chkother"></td>
+                            <td><span id="spanOthers">Other</span></td>
+                        </tr>
+                    </table>
+
+
+
+
+                    <!-- Add more rows as needed -->
+                </div>
+
+                <div id="divcontractactreq" class="shadow-box">
+
+                    <div class="checkbox-container">
+
+                        <input type="checkbox" id="chkcontractinnewreq">
+                        <label for="chkcontractinnewreq">New Contract Request</label>
+                    </div>
+
+                    <table id="tblnewcontractrequest" style="border: none; border-collapse: collapse;" class="disabled">
+                        <tr>
+                            <td><input type="checkbox" id="chkaddfunds1"></td>
+                            <td><span id="spanaddfunds1">Add Funds</span></td>
+                            <td><input type="checkbox" id="chktaskorder1"></td>
+                            <td> <span id="spanTaskOrder1">Task order</span></td>
+                        </tr>
+                        <tr>
+                            <td><input type="checkbox" id="chkrenewal1"></td>
+                            <td> <span id="spanRenewl1">Renewal</span></td>
+                            <td> <input type="checkbox" id="chkclaim1"></td>
+                            <td><span id="spanClaim">Claim</span></td>
+                        </tr>
+                        <tr>
+                            <td><input type="checkbox" id="chkreducefunds1"></td>
+                            <td><span id="spanreducefunds">Reduce Funds</span></td>
+                            <td><input type="checkbox" id="chkscopechange1"></td>
+                            <td><span id="spanscopechange">Scope change</span></td>
+                        </tr>
+                        <tr>
+                            <td><input type="checkbox" id="chkliquidatepo1"></td>
+                            <td>  <span id="spanliquidatePO">Liquidate PO</span></td>
+                            <td><input type="checkbox" id="chktermination1"></td>
+                            <td> <span id="spanTermination">Termination</span></td>
+                        </tr>
+                        <tr>
+                            <td><input type="checkbox" id="chkchangefundingcod1"></td>
+                            <td><span id="spanchangefundingcode">Change <br />Funding<br /> Code</span></td>
+                            <td><input type="checkbox" id="chkassignmentnamechange1"></td>
+                            <td><span id="spanassignmentname">Assignment/ <br /> Name Change</span></td>
+                        </tr>
+                        <tr>
+                            <td><input type="checkbox" id="chkinflationaryadjustment1"></td>
+                            <td><span id="spanInflationary">Inflationary <br /> Adjustment</span></td>
+                            <td><input type="checkbox" id="chkbudgetmodification1"></td>
+                            <td><span id="spanmodification">Budget <br /> Modification</span></td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <input type="checkbox" id="chkopensolicitationratechange1">
+                            </td>
+                            <td>
+                                <span id="spanopensolicitationratechange">Open <br />Solicitation<br /> rate change</span>
+                            </td>
+                            <td>
+                                <input type="checkbox" id="chkother1">
+                            </td>
+                            <td>
+                                <span id="spanother2">Other</span>
+                            </td>
+                        </tr>
+                    </table>
+
+                </div>
+                <div id="divcontractactreq" class="shadow-box">
+
+                    <div class="checkbox-container">
+
+                        <input type="checkbox" id="chksolicitationreq">
+                        <label for="chksolicitationreq">Solistation Request</label>
+                    </div>
+
+                    <table id="tblsolicitationrequest" style="border: none; border-collapse: collapse;" class="disabled">
+                        <tr>
+                            <td>
+                                <input type="checkbox" id="chksolicitationratechange2">
+                            </td>
+                            <td>
+                                <span id="spanopensolicitationratechange">Open <br />Solicitation<br /> rate change</span>
+                            </td>
+                            <td>
+                                <input type="checkbox" id="chkother2">
+                            </td>
+                            <td>
+                                <span id="spanother3">Other</span>
+                            </td>
+                        </tr>
+                    </table>
+                </div>
+
+            </div>
+
+            <div class="row mb-3">
+                <div class="col-md-4">
+                    <label for="dSolicitationDraftAttached">Solicitation Draft Attached</label>
+                    <select class="select" id="dSolicitationDraftAttached">
+                        <option></option>
+                        <option>YES</option>
+                        <option>NO</option>
+                    </select>
+
+                </div>
+                <div class="col-md-4">
+                    <label for="dPriceAnalasysAttached">Price Analasys Attached</label>
+                    <select class="select" id="dPriceAnalasysAttached">
+                        <option></option>
+                        <option>YES</option>
+                        <option>NO</option>
+                    </select>
+                </div>
+                <div class="col-md-4">
+                    <label for="dGrantDocumentAttached" id="dConType">Grant Document Attached</label>
+                    <select class="select" id="dGrantDocumentAttached">
+                        <option></option>
+                        <option>YES</option>
+                        <option>NO</option>
+                    </select>
+                </div>
+                <div class="container mt-5">
+                    <label for="dScoringGuidelinesAttached">Scoring guidelines attached</label>
+                    <select class="select" id="dScoringGuidelinesAttached">
+                        <option></option>
+                        <option>YES</option>
+                        <option>NO</option>
+                    </select>
+                </div>
+
+
+            </div>
+            <div class="row mb-3">
+                <form id="uploadForm" enctype="multipart/form-data">
+                    <div class="col-md-4">
+                        <label for="dSolicitationDraft">Solicitation Draft</label>
+                        <input type="file" class="searchedvalue" id="dSolicitationDraft">
+                        <a> <span id="spandSolicitationDraft"></span></a>
+                    </div>
+                    <div class="col-md-4">
+                        <label for="dPriceAnalasys">Price Analasys</label>
+                        <input type="file" class="searchedvalue" id="dPriceAnalasys">
+                        <a><span id="spandPriceAnalasys"></span></a>
+                    </div>
+                    <div class="col-md-4">
+                        <label for="dGrantDocument">Grant Document</label>
+                        <input type="file" class="searchedvalue" id="dGrantDocument">
+                        <a> <span id="spandGrantDocument"></span></a>
+                    </div>
+                    <div class="col-md-4">
+                        <label for="dScoringGuidelines">Scoring Guidelines</label>
+                        <input type="file" class="searchedvalue" id="dScoringGuidelines">
+                        <a> <span id="spandScoringGuidelines"></span></a>
+                    </div>
+                </form>
+            </div>
+        </div>
+        <div id="spinner"></div>
+        <div style="text-align:right;margin-right:16px;margin-top:28px">
+
+            <button class="btn btn-success" id="btnNext">Next</button>
+        </div>
+    </div>
+    </div>
+
+    <div id="tab2" class="tab-content">
+        <div style="display:flex">
+            <div>
+                <div style="background-color:lightblue;text-align:center">
+                    <span> Existed Supplier Information</span>
+                </div>
+                <div id="wrapper">
+                    <table align='center' cellspacing=2 cellpadding=5 id="data_table" border=1>
+                        <tr>
+                            <th>Contact Number</th>
+                            <th>Supplier ID</th>
+                            <th>Supplier Name(Existed)</th>
+
+                        </tr>
+
+
+
+                        <tr>
+                            <td><input type="text" id="txttab2contactnum" style="width:55px"></td>
+                            <td><input type="text" style="width:55px" id="txttab2supplierid"></td>
+                            <td><input type="text" style="width:55px" id="txttab2supname1"></td>
+
+                            <td><input type="button" onclick="add_row_tab2_grid1();" style="background-color:white" title="Add" value="➕"></td>
+                        </tr>
+
+                    </table>
+                </div>
+            </div>
+
+            <div>
+                <div style="background-color:lightblue;text-align:center">
+                    <span> Existed Supplier Information</span>
+                </div>
+                <div id="wrapper">
+                    <table align='center' cellspacing=2 cellpadding=5 id="data_table_grid2" border=1>
+                        <tr>
+                            <th>Supplier ID</th>
+                            <th>Supplier Name</th>
+                            <th>Contact Phone Number(Existed)</th>
+                            <th>Supplier Email</th>
+
+
+                        </tr>
+                        <tr>
+                            <td><input type="text" style="width:55px" id="txttab2supplierid1"></td>
+                            <td><input type="text" style="width:55px" id="txttab2supname"></td>
+                            <td><input type="text" style="width:55px" id="txttab2conphno"></td>
+                            <td><input type="text" style="width:55px" id="txttab2supemail"></td>
+                            <td><input type="button" onclick="add_row_tab2_grid2();" style="background-color:white" title="Add" value="➕"></td>
+                        </tr>
+
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div id="tab3" class="tab-content">
+
+        <div id="wrapper">
+            <table align='center' cellspacing=2 cellpadding=5 id="data_tablefunding" border=1>
+                <tr>
+                    <th>Fund</th>
+                    <th>Cost Center</th>
+                    <th>Expenditure</th>
+                    <th>Projects</th>
+                    <th>Task</th>
+                    <th>Sub Task</th>
+                    <th>Award</th>
+                    <th>Organization</th>
+                    <th>Fiscal Year</th>
+                    <th>Amount</th>
+                </tr>
+
+                @*<tr id="row1">
+                        <td id="name_row1">Ankit</td>
+                        <td id="country_row1">India</td>
+                        <td id="age_row1">20</td>
+                        <td>
+                            <input type="button" id="edit_button1" value="Edit" class="edit" onclick="edit_row('1')">
+                            <input type="button" id="save_button1" value="Save" class="save" onclick="save_row('1')">
+                            <input type="button" value="Delete" class="delete" onclick="delete_row('1')">
+                        </td>
+                    </tr>*@
+
+                @*<tr id="row2">
+                        <td id="name_row2">Shawn</td>
+                        <td id="country_row2">Canada</td>
+                        <td id="age_row2">26</td>
+                        <td>
+                            <input type="button" id="edit_button2" value="Edit" class="edit" onclick="edit_row('2')">
+                            <input type="button" id="save_button2" value="Save" class="save" onclick="save_row('2')">
+                            <input type="button" value="Delete" class="delete" onclick="delete_row('2')">
+                        </td>
+                    </tr>*@
+
+                @*<tr id="row3">
+                        <td id="name_row3">Rahul</td>
+                        <td id="country_row3">India</td>
+                        <td id="age_row3">19</td>
+                        <td>
+                            <input type="button" id="edit_button3" value="✐" class="btn-success" onclick="edit_row('3')">
+                            <input type="button" id="save_button3" value="Save" class="save" onclick="save_row('3')">
+                            <input type="button" value="🗑️" class="btn-danger" onclick="delete_row('3')">
+                        </td>
+                    </tr>*@
+
+                <tr>
+                    <td><input type="text" id="txtFund" style="width:55px"></td>
+                    <td><input type="text" style="width:55px" id="txtCostcenter"></td>
+                    <td><input type="text" style="width:55px" id="txtexpenditure"></td>
+                    <td><input type="text" style="width:55px" id="txtprojects"></td>
+                    <td><input type="text" style="width:55px" id="txttask"></td>
+                    <td><input type="text" style="width:55px" id="txtsubtask"></td>
+                    <td><input type="text" style="width:55px" id="txtaward"></td>
+                    <td><input type="text" style="width:55px" id="txtorganization"></td>
+                    <td><input type="text" style="width:55px" id="txtfiscalyear"></td>
+                    <td><input type="text" style="width:55px" id="txtamount"></td>
+                    <td><input type="button" onclick="add_row();" style="background-color:white" title="Add" value="➕"></td>
+                </tr>
+
+            </table>
+        </div>
+
+        <div id="spinner1"></div>
+        <div style="text-align:right;margin-right:16px;margin-top:28px">
+
+            <button class="btn btn-success" id="btntab3Next">Next</button>
+        </div>
+
+
+    </div>
+
+    <div id="tab4" class="tab-content">
+        <!DOCTYPE html>
+        <html lang="en">
+        <head>
+            <meta charset="UTF-8" />
+            <title>Contract Monitor Form with Validation & Editor</title>
+            <style>
+                body {
+                    font-family: Arial, sans-serif;
+                    background-color: #f5f9fc;
+                    margin: 20px;
+                }
+
+                .form-section {
+                    background: #e6f2fb;
+                    padding: 15px;
+                    border-radius: 6px;
+                    margin-bottom: 15px;
+                }
+
+                label {
+                    display: block;
+                    margin-bottom: 6px;
+                    font-weight: bold;
+                }
+
+                select {
+                    width: 100%;
+                    padding: 8px;
+                    border: 1px solid #ccc;
+                    border-radius: 4px;
+                }
+
+                /* Attachments */
+                .attachments-box {
+                    background: #f9f9f9;
+                    padding: 10px;
+                    border: 1px solid #ddd;
+                    border-radius: 4px;
+                    color: #666;
+                    font-size: 14px;
+                }
+
+                    .attachments-box button {
+                        background: none;
+                        border: none;
+                        color: #0073e6;
+                        cursor: pointer;
+                        font-size: 14px;
+                        margin-top: 6px;
+                        padding: 0;
+                    }
+
+                .file-list {
+                    margin-top: 8px;
+                    font-size: 13px;
+                    color: blue;
+                }
+
+                /* Comments Section */
+                .editor-container {
+                    border: 1px solid #ccc;
+                    border-radius: 4px;
+                    background: #fff;
+                }
+
+                .editor-toolbar {
+                    border-bottom: 1px solid #ccc;
+                    background: #f9f9f9;
+                    padding: 5px;
+                }
+
+                    .editor-toolbar button {
+                        border: none;
+                        background: none;
+                        font-size: 14px;
+                        cursor: pointer;
+                        margin-right: 6px;
+                        padding: 4px 6px;
+                    }
+
+                        .editor-toolbar button:hover {
+                            background: #e0e0e0;
+                            border-radius: 3px;
+                        }
+
+                .editor-area {
+                    min-height: 150px;
+                    padding: 8px;
+                    outline: none;
+                }
+
+                /* Footer Buttons */
+                .form-actions {
+                    display: flex;
+                    align-items: center;
+                    justify-content: flex-start;
+                    margin-top: 15px;
+                    gap: 10px;
+                    flex-wrap: wrap;
+                }
+
+                .btn {
+                    padding: 8px 15px;
+                    border: none;
+                    border-radius: 4px;
+                    cursor: pointer;
+                    font-weight: bold;
+                }
+
+                .btn-primary {
+                    background-color: #005ea2;
+                    color: white;
+                }
+
+                .btn-secondary {
+                    background-color: #0073e6;
+                    color: white;
+                }
+
+                .btn-cancel {
+                    background-color: #ccc;
+                    color: black;
+                }
+
+                .btn-disabled {
+                    background-color: #eee;
+                    color: #999;
+                    cursor: not-allowed;
+                }
+
+                /* Error messages & invalid visuals */
+                .error {
+                    color: #d9534f;
+                    font-size: 13px;
+                    margin-top: 6px;
+                    display: block;
+                }
+
+                .invalid {
+                    border-color: #d9534f !important;
+                    box-shadow: 0 0 0 3px rgba(217, 83, 79, 0.06) !important;
+                }
+
+                .editor-area.invalid {
+                    border: 1px solid #d9534f;
+                }
+
+                .note {
+                    color: #e85c0d;
+                    font-size: 13px;
+                    flex: 1;
+                    min-width: 250px;
+                }
+            </style>
+        </head>
+        <body>
+
+            <!-- Contract Monitor Section -->
+            <div class="form-section" id="monitorSection">
+                <label for="contractMonitor">Contract Monitor *</label>
+                <select id="contractMonitor" onchange="validateForm()" aria-required="true">
+                    <option value="">🔍 Find Contract Monitor</option>
+                    <option value="1">Contract Monitor 1</option>
+                    <option value="2">Contract Monitor 2</option>
+                </select>
+                <span id="monitorError" class="error" style="display:none"></span>
+            </div>
+
+            <!-- Attachments Section -->
+            <div class="form-section" id="attachmentsSection">
+                <label>Attachments *</label>
+                <div class="attachments-box" id="attachmentsBox">
+                    <span id="no-file">There is nothing attached.</span>
+                    <a style="color:blue"><div class="file-list" id="fileList"></div></a>
+                    <button type="button" onclick="document.getElementById('fileInput').click()">📎 Attach file</button>
+                    <input type="file" id="fileInput" style="display:none" onchange="showFileName(event)" />
+                </div>
+                <span id="fileError" class="error" style="display:none"></span>
+            </div>
+
+            <!-- Comments Section -->
+            <div class="form-section" id="commentsSection">
+                <label>Comments *</label>
+                <div class="editor-container">
+                    <div class="editor-toolbar">
+                        <button type="button" onclick="format('bold')"><b>B</b></button>
+                        <button type="button" onclick="format('italic')"><i>I</i></button>
+                        <button type="button" onclick="format('underline')"><u>U</u></button>
+                        <button type="button" onclick="format('insertUnorderedList')">• List</button>
+                        <button type="button" onclick="format('insertOrderedList')">1. List</button>
+                        <button type="button" onclick="addLink()">🔗 Link</button>
+                        <button type="button" onclick="clearFormat()">✖ Clear</button>
+                    </div>
+                    <div class="editor-area" contenteditable="true" id="comments" oninput="validateForm()"></div>
+                </div>
+                <span id="commentsError" class="error" style="display:none"></span>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="form-actions">
+                <button id="saveCopyBtn" class="btn btn-secondary" type="button" onclick="saveAsCopy()">Save as Copy</button>
+                <button class="btn btn-cancel" type="button" onclick="onCancel()">Cancel</button>
+                <span class="note" id="note">Please enter all required fields (*) to enable 'Submit' button</span>
+                <button id="btnReviewer" class="btn btn-disabled" disabled type="button" onclick="SubmitToReviewer()">Submit to Reviewer</button>
+                <button id="btnASC" class="btn btn-disabled" disabled type="button" onclick="SubmitToASC()">Submit to ASC</button>
+                <label for="role">Choose Reviewer:</label>
+                <select name="roles" id="role" style="padding:8px;border:1px solid #ccc;border-radius:4px">
+                    <option value="1">Reviewer</option>
+                    <option value="2">ASC</option>
+                    <option value="3">Budget</option>
+                    <option value="4">Service Chief</option>
+                    <option value="5">Delegates</option>
+                    <option value="6">CMT Lead</option>
+                    <option value="7">CMT Staff</option>
+                    <option value="8">Admin</option>
+                </select>
+            </div>
+
+            <script>
+                // ===== Rich Text Editor Functions =====
+                function format(cmd) {
+                    document.execCommand(cmd, false, null);
+                    validateForm();
+                }
+                function addLink() {
+                    const url = prompt("Enter the URL:", "https://");
+                    if (url) {
+                        document.execCommand("createLink", false, url);
+                    }
+                    validateForm();
+                }
+                function clearFormat() {
+                    document.execCommand("removeFormat", false, null);
+                    document.execCommand("unlink", false, null);
+                    validateForm();
+                }
+
+                // ===== File Upload =====
+                function showFileName(event) {
+                    const fileInput = event.target;
+                    const fileList = document.getElementById("fileList");
+                    const noFile = document.getElementById("no-file");
+                    fileList.innerHTML = '';
+                    if (fileInput.files.length > 0) {
+                        noFile.style.display = "none";
+                        let files = "";
+                        for (let i = 0; i < fileInput.files.length; i++) {
+                            files += `<div>📄 ${escapeHtml(fileInput.files[i].name)}</div>`;
+                        }
+                        fileList.innerHTML = files;
+                    } else {
+                        noFile.style.display = '';
+                    }
+                    validateForm();
+                }
+                function escapeHtml(text) {
+                    const map = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;' };
+                    return text.replace(/[&<>"']/g, m => map[m]);
+                }
+
+                // ===== Validation =====
+                function validateForm(showErrors = false) {
+                    const monitorEl = document.getElementById("contractMonitor");
+                    const monitorVal = monitorEl.value.trim();
+                    const fileInput = document.getElementById("fileInput");
+                    const filesCount = fileInput.files.length;
+                    const commentsEl = document.getElementById("comments");
+                    const commentsText = commentsEl.innerText.trim();
+
+                    const btnReviewer = document.getElementById("btnReviewer");
+                    const btnASC = document.getElementById("btnASC");
+                    const note = document.getElementById("note");
+
+                    // reset
+                    document.getElementById("monitorError").style.display = 'none';
+                    document.getElementById("fileError").style.display = 'none';
+                    document.getElementById("commentsError").style.display = 'none';
+                    monitorEl.classList.remove('invalid');
+                    document.getElementById('attachmentsBox').classList.remove('invalid');
+                    commentsEl.classList.remove('invalid');
+
+                    const monitorValid = monitorVal.length > 0;
+                    const fileValid = filesCount > 0;
+                    const commentsValid = commentsText.length > 0;
+
+                    const allValid = monitorValid && fileValid && commentsValid;
+
+                    if (allValid) {
+                        btnReviewer.disabled = false;
+                        btnASC.disabled = false;
+                        btnReviewer.className = "btn btn-primary";
+                        btnASC.className = "btn btn-primary";
+                        note.style.display = 'none';
+                    } else {
+                        btnReviewer.disabled = true;
+                        btnASC.disabled = true;
+                        btnReviewer.className = "btn btn-disabled";
+                        btnASC.className = "btn btn-disabled";
+                        note.style.display = 'inline';
+                    }
+
+                    if (showErrors && !allValid) {
+                        if (!monitorValid) {
+                            document.getElementById("monitorError").textContent = "Please select a Contract Monitor.";
+                            document.getElementById("monitorError").style.display = 'block';
+                            monitorEl.classList.add('invalid');
+                        }
+                        if (!fileValid) {
+                            document.getElementById("fileError").textContent = "Please attach at least one file.";
+                            document.getElementById("fileError").style.display = 'block';
+                            document.getElementById('attachmentsBox').classList.add('invalid');
+                        }
+                        if (!commentsValid) {
+                            document.getElementById("commentsError").textContent = "Please enter comments.";
+                            document.getElementById("commentsError").style.display = 'block';
+                            commentsEl.classList.add('invalid');
+                        }
+                    }
+                    return allValid;
+                }
+                function SubmitToReviewer() {
+                    var TaskID = localStorage.getItem('TaskID');
+                    var username = localStorage.getItem('username');
+                    var isDraft = "SubmittedToReviewer";
+                    var submittedRoleid = "8";
+                    var submittedRoleName = "Admin";
+                    var assignedtoRoleid = "1";
+                    var assignedtoRolename = "Reviewer";
+                    $.ajax({
+                        url: '/Home/SubmittoReviewer', // Replace 'YourController' with your actual controller name
+                        type: 'GET',
+                        data: {
+                            isDraft: isDraft,
+                            submittedRoleid: submittedRoleid,
+                            submittedRoleName: submittedRoleName,
+                            TaskID: TaskID,
+                            assignedtoRoleid: assignedtoRoleid,
+                            assignedtoRolename: assignedtoRolename,
+                            username: username
+                        },
+                        success: function (data) {
+                            //alert(data);
+                            if (data == 1) {
+
+                                alert("Submitted to Reviewer");
+                            }
+
+                        },
+                        error: function () {
+                            alert('Failed to load dropdown data.');
+                        }
+                    });
+                    
+                }
+                function SubmitToASC() {
+                    var TaskID = localStorage.getItem('TaskID');
+                    var username = localStorage.getItem('username');
+                    var isDraft = "SubmittedToReviewer";
+                    var submittedRoleid = "8";
+                    var submittedRoleName = "Admin";
+                    var assignedtoRoleid = "2";
+                    var assignedtoRolename = "ASC";
+                    $.ajax({
+                        url: '/Home/SubmittoASC', // Replace 'YourController' with your actual controller name
+                        type: 'GET',
+                        data: {
+                            isDraft: isDraft,
+                            submittedRoleid: submittedRoleid,
+                            submittedRoleName: submittedRoleName,
+                            TaskID: TaskID,
+                            assignedtoRoleid: assignedtoRoleid,
+                            assignedtoRolename: assignedtoRolename,
+                            username: username
+                        },
+                        success: function (data) {
+                            //alert(data);
+                            if (data == 1) {
+
+                                alert("Submitted to ASC");
+                            }
+
+                        },
+                        error: function () {
+                            alert('Failed to load dropdown data.');
+                        }
+                    });
+
+                }
+                function saveAsCopy() {
+                    if (!validateForm(true)) return;
+
+                        debugger;
+                        $('#spinner').show(); // Show spinner
+                        setTimeout(function () {
+                            $('#spinner').hide(); // Hide spinner after 3 seconds
+                            // $('#content').text('Data Loaded!');
+                        }, 3000);
+                        //debugger;
+                        var TaskID = localStorage.getItem('TaskID');
+                        var ContractMonitor = $('#contractMonitor option:selected').text();
+                    var Attachments = $('#fileInput').val();
+                    var Comments = $('#comments').text();
+                        var TaskID = TaskID;
+                        var CreatedTimestamp = "";
+                        var UpdatedTimestamp = "";
+                        var CreatedBy = "Santhosh";
+                        var UpdatedBy = "Santhosh";
+                        var status = "draft";
+                        var Action = "1";
+                        $.ajax({
+                            url: '/Home/PostDocNotes', // Replace 'YourController' with your actual controller name
+                            type: 'GET',
+                            data: {
+                                ContractMonitor: ContractMonitor,
+                                Attachments: Attachments,
+                                Comments: Comments,
+                                TaskID: TaskID,
+                                CreatedTimestamp: CreatedTimestamp,
+                                UpdatedTimestamp: UpdatedTimestamp,
+                                CreatedBy: CreatedBy ,
+                                UpdatedBy: UpdatedBy,
+                                Status: "draft"
+                            },
+                            success: function (data) {
+                                //alert(data);
+                                if (data == 1) {
+
+                                    $('#tab1').removeClass('active');
+                                    $('#tab3').addClass('active');
+                                    //$('#nextTab').tab('show');
+                                }
+
+                            },
+                            error: function () {
+                                alert('Failed to load dropdown data.');
+                            }
+                        });
+                        //alert(datetimelocal)
+
+                        //uploaded images saving
+
+
+
+
+
+
+                    alert("Saved as copy (validation passed).");
+                }
+                function onSubmit(target) {
+                    if (!validateForm(true)) return;
+                    alert("Form submitted to: " + target);
+                }
+                function onCancel() {
+                    if (confirm("Discard changes?")) {
+                        document.getElementById("contractMonitor").value = "";
+                        document.getElementById("fileInput").value = "";
+                        document.getElementById("fileList").innerHTML = "";
+                        document.getElementById("no-file").style.display = "";
+                        document.getElementById("comments").innerHTML = "";
+                        validateForm();
+                    }
+                }
+
+                window.addEventListener("DOMContentLoaded", validateForm);
+            </script>
+        </body>
+    </html>
+
+
+    <div style="text-align:right;margin-right:16px;margin-top:28px">
+
+        <button class="btn btn-success" id="btntab4Next">Next</button>
+    </div>
+</div>
+<div id="tab5" class="tab-content">
+    <div class="container mt-4">
+        <!-- Row 1 -->
+        <div class="row mb-3">
+            <div class="col-md-6">
+                <label for="txtreviewer">Processed by(Reviewer) </label>
+                <input type="text" class="searchedvalue" id="txtreviewer">
+            </div>
+            <div class="col-md-6">
+                <label for="txtdtreviewer">Processed Date and Time(Reviewer) </label>
+                <input type="text" class="searchedvalue" id="txtdtreviewer">
+            </div>
+        </div>
+        <!-- Row 2 -->
+        <div class="row mb-3">
+            <div class="col-md-6">
+                <label for="txtasc">Processed by (ASC) </label>
+                <input type="text" class="searchedvalue" id="txtasc">
+            </div>
+            <div class="col-md-6">
+                <label for="txtdtasc">Processed Date and Time(ASC) </label>
+                <input type="text" class="searchedvalue" id="txtdtasc">
+            </div>
+        </div>
+        <div class="row mb-3">
+            <div class="col-md-6">
+                <label for="txtchiefe">Processed by (Chiefe) </label>
+                <input type="text" class="searchedvalue" id="txtchiefe">
+            </div>
+            <div class="col-md-6">
+                <label for="txtdtchiefe">Processed Date and Time(Chiefe) </label>
+                <input type="text" class="searchedvalue" id="txtdtchiefe">
+            </div>
+        </div>
+        <!-- Row 2 -->
+        <div class="row mb-3">
+            <div class="col-md-6">
+                <label for="txtbudget">Processed by (Budget) </label>
+                <input type="text" class="searchedvalue" id="txtbudget">
+            </div>
+            <div class="col-md-6">
+                <label for="txtdtbudget">Processed Date and Time(Budget) </label>
+                <input type="text" class="searchedvalue" id="txtdtbudget">
+            </div>
+        </div>
+        <div class="row mb-3">
+            <div class="col-md-6">
+                <label for="txtcmtlead">Processed by(CMT lead) </label>
+                <input type="text" class="searchedvalue" id="txtcmtlead">
+            </div>
+            <div class="col-md-6">
+                <label for="txtdtcmtlead">Processed Date and Time(CMT lead) </label>
+                <input type="text" class="searchedvalue" id="txtdtcmtlead">
+            </div>
+        </div>
+        <!-- Row 2 -->
+        <div class="row mb-3">
+            <div class="col-md-6">
+                <label for="txtcmtstaff">Processed by(CMT Staff) </label>
+                <input type="text" class="searchedvalue" id="txtcmtstaff">
+            </div>
+            <div class="col-md-6">
+                <label for="txtdtcmtstaff">Processed Date and Time(CMT Staff) </label>
+                <input type="text" class="searchedvalue" id="txtdtcmtstaff">
+            </div>
+        </div>
+        <!-- Add more rows as needed -->
+    </div>
+    <div style="text-align:right;margin-top:28px;margin-right:16px">
+
+        <button class="btn btn-success" id="btnsubmit">Submit</button>
+    </div>
+</div>
+
+<script>
+    var contractActionRequest = "";
+    var newContractRequest = "";
+    var solistationRequest = "";
+
+    function edit_row_tab2_grid2(no) {
+        document.getElementById("edit_button" + no).style.display = "none";
+        document.getElementById("save_button" + no).style.display = "block";
+        //debugger;
+        var supid = document.getElementById("supid_row" + no);
+        var supname = document.getElementById("suppname_row" + no);
+        var supcontno = document.getElementById("contactphno_row" + no);
+        var supemail = document.getElementById("supemail_row" + no);
+
+
+        var supid_data = supid.innerHTML;
+        var supname_data = supname.innerHTML;
+        var contactnum_data = supcontno.innerHTML;
+        var supemail_data = supemail.innerHTML;
+
+
+        supid.innerHTML =
+            "<input type='text' id='fund_text" + no + "' style='width: 55px' value='" + supid_data + "'>";
+        supname.innerHTML =
+            "<input type='text' id='expenditure_text" +
+            no +
+
+            "' value='" +
+            supname_data +
+            "' style='width: 55px'>";
+        supcontno.innerHTML =
+            "<input type='text' id='costcenter_text" + no + "'  value='" + contactnum_data + "' style='width: 55px'>";
+        supemail.innerHTML =
+            "<input type='text' id='costcenter_text" + no + "'  value='" + supemail_data + "' style='width: 55px'>";
+
+    }
+    function edit_row_tab2_grid1(no) {
+        document.getElementById("edit_button" + no).style.display = "none";
+        document.getElementById("save_button" + no).style.display = "block";
+        //debugger;
+        var contactnum = document.getElementById("contactnum_row" + no);
+        var supid = document.getElementById("supplierid_row" + no);
+        var supname = document.getElementById("suppliername_row" + no);
+
+
+
+
+        var contactnum_data = contactnum.innerHTML;
+        var supid_data = supid.innerHTML;
+        var supname_data = supname.innerHTML;
+
+        contactnum.innerHTML =
+            "<input type='text' id='fund_text" + no + "' style='width: 55px' value='" + contactnum_data + "'>";
+        supid.innerHTML =
+            "<input type='text' id='expenditure_text" +
+            no +
+
+            "' value='" +
+            supid_data +
+            "' style='width: 55px'>";
+        supname.innerHTML =
+            "<input type='text' id='costcenter_text" + no + "'  value='" + supname_data + "' style='width: 55px'>";
+
+    }
+
+    function edit_row(no) {
+        document.getElementById("edit_button" + no).style.display = "none";
+        document.getElementById("save_button" + no).style.display = "block";
+        //debugger;
+        var fund = document.getElementById("fund_row" + no);
+        var expenditure = document.getElementById("expenditure_row" + no);
+        var costcenter = document.getElementById("costcenter_row" + no);
+        var projects = document.getElementById("projects_row" + no);
+        var task = document.getElementById("task_row" + no);
+        var subtask = document.getElementById("subtask_row" + no);
+        var award = document.getElementById("award_row" + no);
+        var organization = document.getElementById("organization_row" + no);
+        var fiscalyear = document.getElementById("fiscalyear_row" + no);
+        var amount = document.getElementById("amount_row" + no);
+
+
+
+        var fund_data = fund.innerHTML;
+        var expenditure_data = expenditure.innerHTML;
+        var costcenter_data = costcenter.innerHTML;
+
+        var projects_data = projects.innerHTML;
+        var task_data = task.innerHTML;
+        var subtask_data = subtask.innerHTML;
+
+        var award_data = award.innerHTML;
+        var organization_data = organization.innerHTML;
+        var fiscalyear_data = fiscalyear.innerHTML;
+        var amount_data = amount.innerHTML;
+
+
+
+
+
+
+        fund.innerHTML =
+            "<input type='text' id='fund_text" + no + "' style='width: 55px' value='" + fund_data + "'>";
+        expenditure.innerHTML =
+            "<input type='text' id='expenditure_text" +
+            no +
+
+            "' value='" +
+            expenditure_data +
+            "' style='width: 55px'>";
+        costcenter.innerHTML =
+            "<input type='text' id='costcenter_text" + no + "'  value='" + costcenter_data + "' style='width: 55px'>";
+
+
+
+        projects.innerHTML =
+            "<input type='text' id='project_text" + no + "'  value='" + projects_data + "' style='width: 55px'>";
+        task.innerHTML =
+            "<input type='text' id='task_text" +
+            no +
+            "' value='" +
+            task_data +
+            "' style='width: 55px'>";
+        subtask.innerHTML =
+            "<input type='text' id='subtask_text" + no + "' value='" + subtask_data + "' style='width: 55px'>";
+
+        award.innerHTML =
+            "<input type='text' id='award_text" + no + "' value='" + award_data + "' style='width: 55px'>";
+        organization.innerHTML =
+            "<input type='text' id='organization_text" +
+            no +
+            "' value='" +
+            organization_data +
+            "' style='width: 55px'>";
+        fiscalyear.innerHTML =
+            "<input type='text' id='fiscalyear_text" + no + "' value='" + fiscalyear_data + "' style='width: 55px'>";
+
+        amount.innerHTML =
+            "<input type='text' id='amount_text" + no + "' value='" + amount_data + "' style='width: 55px'>";
+
+    }
+
+    function save_row(no) {
+        //var name_val = document.getElementById("name_text" + no).value;
+        //var country_val = document.getElementById("country_text" + no).value;
+        //var age_val = document.getElementById("age_text" + no).value;
+
+        //document.getElementById("name_row" + no).innerHTML = name_val;
+        //document.getElementById("country_row" + no).innerHTML = country_val;
+        //document.getElementById("age_row" + no).innerHTML = age_val;
+
+        //document.getElementById("edit_button" + no).style.display = "block";
+        //document.getElementById("save_button" + no).style.display = "none";
+        /// actual code
+
+        var new_fund = document.getElementById("fund_text2").value;
+        var new_expenditure = document.getElementById("expenditure_text2").value;
+        var new_costcenter = document.getElementById("costcenter_text2").value;
+        var new_projects = document.getElementById("project_text2").value;
+        var new_task = document.getElementById("task_text2").value;
+        var new_subtask = document.getElementById("subtask_text2").value;
+        var new_award = document.getElementById("award_text2").value;
+        var new_organization = document.getElementById("organization_text2").value;
+        var new_fiscalyear = document.getElementById("fiscalyear_text2").value;
+        var new_amount = document.getElementById("amount_text2").value;
+
+        $.ajax({
+            url: '/Home/PostFunding', // Replace 'YourController' with your actual controller name
+            type: 'POST',
+            data: {
+                Action: 2,
+                Fund: new_fund,
+                CostCenter: new_costcenter,
+                Expenditure: new_expenditure,
+                Projects: new_projects,
+                Task: new_task,
+                SubTask: new_subtask,
+                Award: new_award,
+                Organization: new_organization,
+                FiscalYear: new_fiscalyear,
+                Amount: new_amount,
+                TaskID: '1c2b56b0-5f3e-4cc9-b8b8-6edbda5c500c'
+
+
+            },
+            success: function (data) {
+                alert(data);
+                if (data === 1) {
+
+                    $("#tab2").addClass("active");
+                }
+
+            },
+            error: function () {
+                alert('Failed to load dropdown data.');
+            }
+
+        });
+    }
+
+
+    function delete_row(no) {
+        document.getElementById("row" + no + "").outerHTML = "";
+    }
+    function add_row_tab2_grid2() {
+
+        var new_supid = document.getElementById("txttab2supplierid1").value;
+        var new_suppliername = document.getElementById("txttab2supname").value;
+        var new_suppnno = document.getElementById("txttab2conphno").value;
+        var new_supemail = document.getElementById("txttab2supemail").value;
+
+
+        //$.ajax({
+        //    url: '/Home/PostFunding', // Replace 'YourController' with your actual controller name
+        //    type: 'POST',
+        //    data: {
+        //        Action: 1,
+        //        Fund: new_contactnum,
+        //        CostCenter: new_supplierid,
+        //        Expenditure: new_supname,
+        //        TaskID: '1c2b56b0-5f3e-4cc9-b8b8-6edbda5c500c'
+
+
+        //    },
+        //    success: function (data) {
+        //        alert(data);
+        //        if (data === 1) {
+
+        //            $("#tab2").addClass("active");
+        //        }
+
+        //    },
+        //    error: function () {
+        //        alert('Failed to load dropdown data.');
+        //    }
+        //});
+
+        var table = document.getElementById("data_table_grid2");
+        var table_len = table.rows.length;
+        var row = (table.insertRow(table_len).outerHTML =
+            "<tr id='row" +
+            table_len +
+            "'><td id='supid_row" +
+            table_len +
+            "'>" +
+            new_supid +
+            "</td><td id='suppname_row" +
+            table_len +
+            "'>" +
+            new_suppliername +
+            "</td><td id='contactphno_row" +
+            table_len +
+            "'>" +
+            new_suppnno +
+            "</td><td id='supemail_row" +
+            table_len +
+            "'>" +
+            new_supemail +
+
+            "</td><td><input type='button' id='edit_button" +
+            table_len +
+            "' value='📝' style='background-color:aliceblue;width:33px' title='Edit' class='edit' onclick='edit_row_tab2_grid2(" +
+            table_len +
+            ")'> <input type='button' id='save_button" +
+            table_len +
+            "' value='➦' style='background-color:aliceblue;width:33px' class='save' title='Save' onclick='save_row(" +
+            table_len +
+            ")'> <input type='button' value='🗑️' class='btn-danger' title='Delete' onclick='delete_row(" + table_len + ")'></td></tr>");
+
+        document.getElementById("txttab2contactnum").value = "";
+        document.getElementById("txttab2supplierid").value = "";
+        document.getElementById("txttab2supname1").value = "";
+
+
+    }
+    function add_row_tab2_grid1() {
+        var new_contactnum = document.getElementById("txttab2contactnum").value;
+        var new_supplierid = document.getElementById("txttab2supplierid").value;
+        var new_supname = document.getElementById("txttab2supname1").value;
+
+
+        //$.ajax({
+        //    url: '/Home/PostFunding', // Replace 'YourController' with your actual controller name
+        //    type: 'POST',
+        //    data: {
+        //        Action: 1,
+        //        Fund: new_contactnum,
+        //        CostCenter: new_supplierid,
+        //        Expenditure: new_supname,
+        //        TaskID: '1c2b56b0-5f3e-4cc9-b8b8-6edbda5c500c'
+
+
+        //    },
+        //    success: function (data) {
+        //        alert(data);
+        //        if (data === 1) {
+
+        //            $("#tab2").addClass("active");
+        //        }
+
+        //    },
+        //    error: function () {
+        //        alert('Failed to load dropdown data.');
+        //    }
+        //});
+
+        var table = document.getElementById("data_table");
+        var table_len = table.rows.length;
+        var row = (table.insertRow(table_len).outerHTML =
+            "<tr id='row" +
+            table_len +
+            "'><td id='contactnum_row" +
+            table_len +
+            "'>" +
+            new_contactnum +
+            "</td><td id='supplierid_row" +
+            table_len +
+            "'>" +
+            new_supplierid +
+            "</td><td id='suppliername_row" +
+            table_len +
+            "'>" +
+            new_supname +
+
+            "</td><td><input type='button' id='edit_button" +
+            table_len +
+            "' value='📝' style='background-color:aliceblue;width:33px' title='Edit' class='edit' onclick='edit_row_tab2_grid1(" +
+            table_len +
+            ")'> <input type='button' id='save_button" +
+            table_len +
+            "' value='➦' style='background-color:aliceblue;width:33px' class='save' title='Save' onclick='save_row(" +
+            table_len +
+            ")'> <input type='button' value='🗑️' class='btn-danger' title='Delete' onclick='delete_row(" + table_len + ")'></td></tr>");
+
+        document.getElementById("txttab2contactnum").value = "";
+        document.getElementById("txttab2supplierid").value = "";
+        document.getElementById("txttab2supname1").value = "";
+
+
+    }
+    function add_row() {
+        //debugger;
+        var new_fund = document.getElementById("txtFund").value;
+        var new_expenditure = document.getElementById("txtCostcenter").value;
+        var new_costcenter = document.getElementById("txtexpenditure").value;
+        var new_projects = document.getElementById("txtprojects").value;
+        var new_task = document.getElementById("txttask").value;
+        var new_subtask = document.getElementById("txtsubtask").value;
+        var new_award = document.getElementById("txtaward").value;
+        var new_organization = document.getElementById("txtorganization").value;
+        var new_fiscalyear = document.getElementById("txtfiscalyear").value;
+        var new_amount = document.getElementById("txtamount").value;
+        var TaskID = localStorage.getItem('TaskID');
+        $.ajax({
+            url: '/Home/PostFunding', // Replace 'YourController' with your actual controller name
+            type: 'POST',
+            data: {
+                Action: 1,
+                Fund: new_fund,
+                CostCenter: new_costcenter,
+                Expenditure: new_expenditure,
+                Projects: new_projects,
+                Task: new_task,
+                SubTask: new_subtask,
+                Award: new_award,
+                Organization: new_organization,
+                FiscalYear: new_fiscalyear,
+                Amount: new_amount,
+                TaskID: TaskID
+
+
+            },
+            success: function (data) {
+                alert(data);
+                if (data === 1) {
+
+                    $("#tab2").addClass("active");
+                }
+
+            },
+            error: function () {
+                alert('Failed to load dropdown data.');
+            }
+        });
+
+        var table = document.getElementById("data_tablefunding");
+        var table_len = table.rows.length;
+        var row = (table.insertRow(table_len).outerHTML =
+            "<tr id='row" +
+            table_len +
+            "'><td id='fund_row" +
+            table_len +
+            "'>" +
+            new_fund +
+            "</td><td id='expenditure_row" +
+            table_len +
+            "'>" +
+            new_expenditure +
+            "</td><td id='costcenter_row" +
+            table_len +
+            "'>" +
+            new_costcenter +
+            "</td><td id='projects_row" +
+            table_len +
+            "'>" +
+            new_projects +
+            "</td><td id='task_row" +
+            table_len +
+            "'>" +
+            new_task +
+            "</td><td id='subtask_row" +
+            table_len +
+            "'>" +
+            new_subtask +
+            "</td><td id='award_row" +
+            table_len +
+            "'>" +
+            new_award +
+            "</td><td id='organization_row" +
+            table_len +
+            "'>" +
+            new_organization +
+            "</td><td id='fiscalyear_row" +
+            table_len +
+            "'>" +
+            new_fiscalyear +
+            "</td><td id='amount_row" +
+            table_len +
+            "'>" + "$" +
+            new_amount +
+
+            "</td><td><input type='button' id='edit_button" +
+            table_len +
+            "' value='📝' style='background-color:aliceblue;width:33px' title='Edit' class='edit' onclick='edit_row(" +
+            table_len +
+            ")'> <input type='button' id='save_button" +
+            table_len +
+            "' value='➦' style='background-color:aliceblue;width:33px' class='save' title='Save' onclick='save_row(" +
+            table_len +
+            ")'> <input type='button' value='🗑️' class='btn-danger' title='Delete' onclick='delete_row(" + table_len + ")'></td></tr>");
+
+        document.getElementById("txtFund").value = "";
+        document.getElementById("txtCostcenter").value = "";
+        document.getElementById("txtexpenditure").value = "";
+        document.getElementById("txtprojects").value = "";
+        document.getElementById("txttask").value = "";
+        document.getElementById("txtsubtask").value = "";
+        document.getElementById("txtaward").value = "";
+        document.getElementById("txtorganization").value = "";
+        document.getElementById("txtfiscalyear").value = "";
+        document.getElementById("txtamount").value = "";
+
+    }
+
+    const tabs = document.querySelectorAll('.tab');
+    const contents = document.querySelectorAll('.tab-content');
+
+    tabs.forEach(tab => {
+        tab.addEventListener('click', () => {
+            // Remove active class from all tabs and contents
+            tabs.forEach(t => t.classList.remove('active'));
+            contents.forEach(c => c.classList.remove('active'));
+
+            // Add active class to the clicked tab and corresponding content
+            tab.classList.add('active');
+            document.getElementById(tab.dataset.tab).classList.add('active');
+        });
+    });
+
+</script>
+<script type="text/javascript">
+    $("#btntab3Next").click(function () {
+        $('#tab3').removeClass('active');
+        $('#tab4').addClass('active');
+    });
+    $("#btntab4Next").click(function () {
+        $('#tab4').removeClass('active');
+        $('#tab5').addClass('active');
+    });
+    $("#btnNext").click(function () {
+        debugger;
+        $('#spinner').show(); // Show spinner
+        setTimeout(function () {
+            $('#spinner').hide(); // Hide spinner after 3 seconds
+            // $('#content').text('Data Loaded!');
+        }, 3000);
+        //debugger;
+        var TaskID = localStorage.getItem('TaskID');
+        var datetimelocal = $("#txtDateTtime").val();
+        var serviceare = $('#dServiceArea option:selected').text();
+        var ContractType = $('#dConType option:selected').text();
+        var ContractNumber = $("#txtConNumber").val();
+        var BriefeDescription = $("#txtbDesc").val();
+        var ExtendedDescription = $("#txtExtDesc").val();
+        var SupplierID = $("#txtSupID").val();
+        var SupplierName = $("#txtSupName").val();
+        var SupplierEmail = $("#txtSupEmail").val();
+        var SupplierAddress = $("#txtSupAddress").val();
+        var SuppierFaxNumber = $("#txtSuFaxNumber").val();
+        var ConTitle = $("#txtContactTitle").val();
+        var ContactPerson = $("#txtContactPerson").val();
+        var ContactPhNo = $("#txtContactPhno").val();
+        if ($('#checkbox1').is(':checked')) {
+            // contractActionRequest = 'Contract Action Request:';
+            if ($('#chkaddfunds').is(':checked')) {
+                contractActionRequest += $('#spanAddFunds').text() + ",";
+            }
+            if ($('#chktaskorder').is(':checked')) {
+                contractActionRequest += $('#spanAddFunds').text() + ",";
+            }
+
+            if ($('#chkrenewal').is(':checked')) {
+                contractActionRequest += $('#spanInflationaryAdj').text() + ",";
+            }
+            if ($('#chkclaim').is(':checked')) {
+                contractActionRequest += $('#spanClaim').text() + ",";
+            }
+            if ($('#chkchangefundingcode').is(':checked')) {
+                contractActionRequest += $('#spanchangefundingcode').text() + ",";
+            }
+            if ($('#chkassignmentnamechange').is(':checked')) {
+                contractActionRequest += $('#AssignmentNameChange').text() + ",";
+            }
+
+            if ($('#chkinflationaryadj').is(':checked')) {
+                contractActionRequest += $('#spanInflationaryAdj').text() + ",";
+            }
+            if ($('#chkbudgtmodification').is(':checked')) {
+                contractActionRequest += $('#spanBudgetModification').text() + ",";
+            }
+            if ($('#chkopensolicitationratechange').is(':checked')) {
+                contractActionRequest += $('#spanopensolicitation').text() + ",";
+            }
+            if ($('#chkother').is(':checked')) {
+                contractActionRequest += $('#spanOthers').text() + ",";
+            }
+
+        }
+        if ($('#chkcontractinnewreq').is(':checked')) {
+            //newContractRequest = 'New Contract Request:';
+            if ($('#chkaddfunds1').is(':checked')) {
+                newContractRequest += $('#spanaddfunds1').text() + ",";
+            }
+            if ($('#chktaskorder1').is(':checked')) {
+                newContractRequest += $('#spanTaskOrder1').text() + ",";
+            }
+
+            if ($('#chkrenewal1').is(':checked')) {
+                newContractRequest += $('#spanRenewl1').text() + ",";
+            }
+            if ($('#chkclaim1').is(':checked')) {
+                newContractRequest += $('#spanClaim').text() + ",";
+            }
+            if ($('#chkreducefunds1').is(':checked')) {
+                newContractRequest += $('#spanreducefunds').text() + ",";
+            }
+            if ($('#chkscopechange1').is(':checked')) {
+                newContractRequest += $('#spanscopechange').text() + ",";
+            }
+
+            if ($('#chkliquidatepo1').is(':checked')) {
+                newContractRequest += $('#spanliquidatePO').text() + ",";
+            }
+            if ($('#chktermination1').is(':checked')) {
+                newContractRequest += $('#spanTermination').text() + ",";
+            }
+            if ($('#chkchangefundingcod1').is(':checked')) {
+                newContractRequest += $('#spanchangefundingcode').text() + ",";
+            }
+            if ($('#chkassignmentnamechange1').is(':checked')) {
+                newContractRequest += $('#spanassignmentname').text() + ",";
+            }
+
+            if ($('#chkinflationaryadjustment1').is(':checked')) {
+                newContractRequest += $('#spanInflationary').text() + ",";
+            }
+            if ($('#chkassignmentnamechange1').is(':checked')) {
+                newContractRequest += $('#spanassignmentname').text() + ",";
+            }
+
+            if ($('#chkbudgetmodification1').is(':checked')) {
+                newContractRequest += $('#spanmodification').text() + ",";
+            }
+            if ($('#chkopensolicitationratechange1').is(':checked')) {
+                newContractRequest += $('#chkopensolicitationratechange1').text() + ",";
+            }
+            if ($('#chkother1').is(':checked')) {
+                newContractRequest += $('#spanother2').text() + ",";
+            }
+
+        }
+        if ($('#chksolicitationreq').is(':checked')) {
+            // solistationRequest ='Solistation Request:'
+            if ($('#chksolicitationratechange2').is(':checked')) {
+                solistationRequest += $('#spanopensolicitationratechange').text() + ",";
+            }
+            if ($('#chkother2').is(':checked')) {
+                solistationRequest += $('#spanother3').text() + ",";
+            }
+        }
+        var ContractActionRequest = contractActionRequest;
+        var NewContractRequest = newContractRequest;
+        var SolistationRequest = solistationRequest;
+        var SolicitationDrAttach = $("#dSolicitationDraftAttached").val();
+        var PriceAnalasysAttach = $("#dPriceAnalasysAttached").val();
+        var GrantDocAttach = $("#dGrantDocumentAttached").val();
+        var ScoringGuidelinesattach = $("#dScoringGuidelinesAttached").val();
+
+        var SolicitationDr = $("#dSolicitationDraft").val();
+        var PriceAnalasys = $("#dPriceAnalasys").val();
+        var GrantDoc = $("#dGrantDocument").val();
+        var ScoringGuidelines = $("#dScoringGuidelines").val();
+        var transstatus = 0;
+
+        $.ajax({
+            url: '/Home/PostContractAction', // Replace 'YourController' with your actual controller name
+            type: 'GET',
+            data: {
+                servicearea: serviceare,
+                ContractNumber: ContractNumber,
+                ContractType: ContractType,
+                BriefDescription: BriefeDescription,
+                ExtendedDescription: ExtendedDescription,
+                RequestExecutionTimeStamp: datetimelocal,
+                SupplierID: SupplierID,
+                UserID: SupplierName,
+                ViewName: "Santhosh@gmail.com",
+                SupplierName: SupplierName,
+                SupplierEmail: SupplierEmail,
+                SupplierAddress: SupplierAddress,
+                isDraft: "",
+                TaskID: TaskID,
+                SupplierFaxNumber: SuppierFaxNumber,
+                ContactTitle: ConTitle,
+                ContactPerson: ContactPerson,
+                ContactPhoneNumber: ContactPhNo,
+                ContractActionRequest: ContractActionRequest,
+                NewContractRequest: newContractRequest,
+                SolistationRequest: solistationRequest,
+                SolicitationDraftAttached: SolicitationDrAttach,
+                PriceAnalasysAttached: PriceAnalasysAttach,
+                GrantDocumentAttached: GrantDocAttach,
+                Scoringguidelinesattached: ScoringGuidelinesattach,
+                SolicitationDraft: SolicitationDr,
+                PriceAnalasys: PriceAnalasys,
+                GrantDocument: GrantDoc,
+                Scoringguidelines: ScoringGuidelines
+
+
+                //data: function (d) {
+                //    var data = { data: d };
+                //    d.ServiceArea                 = serviceare;
+                //    d.ContractNumber              = ContractNumber;
+                //    d.ContractType                = ContractType;
+                //    d.BriefDescription            = BriefeDescription;
+                //    d.ExtendedDescription          = ExtendedDescription;
+                //    d.RequestExecutionTimeStamp    = datetimelocal;
+                //    d.SupplierID                   = SupplierID;
+                //    d.UserID                      = SupplierName;
+                //    d.ViewName                    = "Santhosh@gmail.com";
+                //    d.SupplierName                = SupplierName;
+                //    d.SupplierEmail               = SupplierEmail;
+                //    d.SupplierAddress             = SupplierAddress;
+                //    d.isDraft                     = SupplierFaxNumber;
+                //    d.TaskID                      = "";
+                //    d.SupplierFaxNumber           = SuppierFaxNumber;
+                //    d.ContactTitle                = ConTitle;
+                //    d.ContactPerson               = ContactPerson;
+                //    d.ContactPhoneNumber          = ContactPhNo;
+                //    d.ContractActionRequest       = "";
+                //    d.NewContractRequest          ="" ;
+                //    d.SolistationRequest          = "";
+                //    d.SolicitationDraftAttached   = SolicitationDrAttach;
+                //    d.PriceAnalasysAttached       = PriceAnalasysAttach;
+                //    d.GrantDocumentAttached       = GrantDocAttach;
+                //    d.Scoringguidelinesattached   = ScoringGuidelinesattach;
+                //    d.SolicitationDraft           = SolicitationDr;
+                //    d.PriceAnalasys               = PriceAnalasys;
+                //    d.GrantDocument               = GrantDoc;
+                //    d.Scoringguidelines           = ScoringGuidelines;
+
+                //    return JSON.stringify(data);
+            },
+            success: function (data) {
+                //alert(data);
+                if (data == 1) {
+                    uploadGrantDocument();
+                    uploadPriceAnalasys();
+                    uploadScoringGuidelines();
+                    uploadSolistationDraf();
+                    $('#tab1').removeClass('active');
+                    $('#tab3').addClass('active');
+                    //$('#nextTab').tab('show');
+                }
+
+            },
+            error: function () {
+                alert('Failed to load dropdown data.');
+            }
+        });
+        //alert(datetimelocal)
+
+        //uploaded images saving
+
+
+
+
+
+    });
+
+    //NEED TO UNCOMMENT WHEN REQUIRED
+    //function GetColumnsForServiceArea() {
+    //    debugger;
+    //    $.ajax({
+    //        url: '/Home/GetColumnsForServiceArea', // Replace 'YourController' with your actual controller name
+    //        type: 'GET',
+    //        success: function (data) {
+    //            var dropdown = $('select[name="dServiceArea1"]');
+    //            dropdown.empty(); // Clear existing options
+    //            dropdown.append('<option value=""></option>'); // Default option
+
+    //            $.each(data, function (index, item) {
+    //                dropdown.append('<option value="' + item.id + '">' + item.value + '</option>');
+    //            });
+    //        },
+    //        error: function () {
+    //            alert('Failed to load dropdown data.');
+    //        }
+    //    });
+    //}
+    function uploadScoringGuidelines() {
+        var formData = new FormData();
+        var fileInput = $('#dScoringGuidelines')[0].files[0];
+
+        if (fileInput) {
+            formData.append('imageFile', fileInput);
+
+            $.ajax({
+                url: '/Home/UploadImage', // Adjust the controller and action as needed
+                type: 'POST',
+                data: formData,
+                contentType: false,
+                processData: false,
+                success: function (response) {
+                    // alert('Image uploaded successfully!');
+                },
+                error: function (xhr, status, error) {
+                    alert('Error uploading image: ' + error);
+                }
+            });
+        } else {
+            // alert('Please select an image to upload.');
+        }
+
+    }
+    function uploadGrantDocument() {
+        var formData = new FormData();
+        var fileInput = $('#dGrantDocument')[0].files[0];
+
+        if (fileInput) {
+            formData.append('imageFile', fileInput);
+
+            $.ajax({
+                url: '/Home/UploadImage', // Adjust the controller and action as needed
+                type: 'POST',
+                data: formData,
+                contentType: false,
+                processData: false,
+                success: function (response) {
+                    // alert('Image uploaded successfully!');
+                },
+                error: function (xhr, status, error) {
+                    alert('Error uploading image: ' + error);
+                }
+            });
+        } else {
+            //alert('Please select an image to upload.');
+        }
+
+    }
+    function uploadPriceAnalasys() {
+        var formData = new FormData();
+        var fileInput = $('#dPriceAnalasys')[0].files[0];
+
+        if (fileInput) {
+            formData.append('imageFile', fileInput);
+
+            $.ajax({
+                url: '/Home/UploadImage', // Adjust the controller and action as needed
+                type: 'POST',
+                data: formData,
+                contentType: false,
+                processData: false,
+                success: function (response) {
+                    // alert('Image uploaded successfully!');
+                },
+                error: function (xhr, status, error) {
+                    //  alert('Error uploading image: ' + error);
+                }
+            });
+        } else {
+            // alert('Please select an image to upload.');
+        }
+
+    }
+    function uploadSolistationDraf() {
+        var formData = new FormData();
+        var fileInput = $('#dSolicitationDraft')[0].files[0];
+
+        if (fileInput) {
+            formData.append('imageFile', fileInput);
+
+            $.ajax({
+                url: '/Home/UploadImage', // Adjust the controller and action as needed
+                type: 'POST',
+                data: formData,
+                contentType: false,
+                processData: false,
+                success: function (response) {
+                    // alert('Image uploaded successfully!');
+                },
+                error: function (xhr, status, error) {
+                    alert('Error uploading image: ' + error);
+                }
+            });
+        } else {
+            // alert('Please select an image to upload.');
+        }
+
+    }
+    function GetTaskDetails() {
+        const TaskID = localStorage.getItem('TaskID');
+        // alert(TaskID);
+        if (TaskID != null) {
+            // alert(TaskID);
+            //debugger;
+            $.ajax({
+                url: '/Home/GetTaskDetails', // Replace 'YourController' with your actual controller name
+                type: 'GET',
+                data: {
+                    TASKID: TaskID
+                },
+                // dataType: "json", // Expected data format
+                success: function (response) {
+                    //var dropdown = $('#dServiceArea');
+                    debugger;
+                    //// Empty the dropdown
+                    //dropdown.empty();
+                    //dropdown.append($('<option></option>').val(response[0].ServiceArea).text(response[0].ServiceArea));
+                    currentroleid = response[0].roleid;
+                    $("#dServiceArea").val(response[0].ServiceArea);
+                    $("#txtConNumber").val(response[0].ContractNumber);
+                    $("#dConType").val(response[0].ContractType);
+                    $("#txtbDesc").val(response[0].BriefDescription);
+                    $("#txtExtDesc").val(response[0].ExtendedDescription);
+                    $("#txtDateTtime").val(response[0].RequestExecutionTimeStamp);
+                    $("#txtSupID").val(response[0].SupplierID);
+                    $("#txtSupName").val(response[0].SupplierName);
+                    $("#txtSupEmail").val(response[0].SupplierEmail);
+                    $("#txtSupAddress").val(response[0].SupplierAddress);
+                    $("#txtSuFaxNumber").val(response[0].SupplierFaxNumber);
+                    $("#txtContactTitle").val(response[0].ContactTitle);
+                    $("#txtContactPerson").val(response[0].ContactPerson);
+                    $("#txtContactPhno").val(response[0].ContactPhoneNumber);
+                    $("#dSolicitationDraftAttached").val(response[0].SolicitationDraftAttached);
+                    $("#dPriceAnalasysAttached").val(response[0].PriceAnalasysAttached);
+                    $("#dGrantDocumentAttached").val(response[0].GrantDocumentAttached);
+                    $("#dScoringGuidelinesAttached").val(response[0].Scoringguidelinesattached);
+                    $("#txtreviewer").val(response[0].Reviewer);
+                    $("#txtdtreviewer").val(response[0].UpdatedTimestamp);
+                    $('#txtreviewer').css('background-color', 'green');
+                    $('#txtreviewer').css('color', 'white');
+                    $('#txtdtreviewer').css('background-color', 'green');
+                    $('#txtdtreviewer').css('color', 'white');
+                    
+                    $("#txtasc").val(response[0].Asc);
+                    $("#txtdtasc").val(response[0].UpdatedTimestamp);
+                    $('#txtasc').css('background-color', 'green');
+                    $('#txtasc').css('color', 'white');
+                    $('#txtdtasc').css('background-color', 'green');
+                    $('#txtdtasc').css('color', 'white');
+                    var RequestedActions = "";
+                    if (response[0].ContractActionRequest != "") {
+                        $('#tblContractRequest').removeClass('disabled');
+                        $('#checkbox1').prop('checked', true);
+                        var result = response[0].ContractActionRequest.split(",");
+                        for (var i = 0; i < result.length; i++) {
+                            if (result[i] === $('#spanAddFunds').text()) {
+                                $('#chkaddfunds').prop('checked', true);
+                            }
+                            if (result[i] === $('#spanTaskOrder').text()) {
+                                $('#chktaskorder').prop('checked', true);
+                            }
+
+                            if (result[i] === $('#spanInflationaryAdj').text()) {
+                                //contractActionRequest += $('#spanInflationaryAdj').text() + ",";
+                                $('#chkrenewal').prop('checked', true);
+                            }
+                            if (result[i] === $('#spanClaim').text()) {
+                                // contractActionRequest += $('#spanClaim').text() + ",";
+                                $('#chkclaim').prop('checked', true);
+                            }
+                            if (result[i] === $('#spanchangefundingcode').text()) {
+                                // contractActionRequest += $('#spanchangefundingcode').text() + ",";
+                                $('#chkchangefundingcode').prop('checked', true);
+                            }
+                            if (result[i] === $('#AssignmentNameChange').text()) {
+                                // contractActionRequest += $('#AssignmentNameChange').text() + ",";
+                                $('#chkassignmentnamechange').prop('checked', true);
+                            }
+
+                            if (result[i] === $('#spanInflationaryAdj').text()) {
+                                // contractActionRequest += $('#spanInflationaryAdj').text() + ",";
+                                $('#chkinflationaryadj').prop('checked', true);
+                            }
+                            if (result[i] === $('#spanBudgetModification').text()) {
+                                // contractActionRequest += $('#spanBudgetModification').text() + ",";
+                                $('#chkbudgtmodification').prop('checked', true);
+                            }
+                            if (result[i] === $('#spanopensolicitation').text()) {
+                                // contractActionRequest += $('#spanopensolicitation').text() + ",";
+                                $('#chkopensolicitationratechange').prop('checked', true);
+                            }
+                            if (result[i] === $('#spanOthers').text()) {
+                                contractActionRequest += $('#spanOthers').text() + ",";
+                                $('#chkother').prop('checked', true);
+                            }
+                        }
+                    }
+                    else if (response[0].NewContractRequest != "") {
+                        $('#tblnewcontractrequest').removeClass('disabled');
+                        $('#tblContractRequest').addClass('disabled');
+                        $('#chkcontractinnewreq').prop('checked', true);
+                        var result = response[0].NewContractRequest.split(",");
+                        for (var i = 0; i < result.length; i++) {
+                            if (result[i] === $('#spanaddfunds1').text()) {
+                                // newContractRequest += $('#spanaddfunds1').text() + ",";
+                                $('#chkaddfunds1').prop('checked', true);
+                            }
+                            if (result[i] === $('#spanTaskOrder1').text()) {
+                                // newContractRequest += $('#spanTaskOrder1').text() + ",";
+                                $('#chktaskorder1').prop('checked', true);
+                            }
+
+                            if (result[i] === $('#spanRenewl1').text()) {
+                                // newContractRequest += $('#spanRenewl1').text() + ",";
+                                $('#chkrenewal1').prop('checked', true);
+                            }
+                            if (result[i] === $('#spanClaim').text()) {
+                                // newContractRequest += $('#spanClaim').text() + ",";
+                                $('#chkclaim1').prop('checked', true);
+                            }
+                            if (result[i] === $('#spanreducefunds').text()) {
+                                // newContractRequest += $('#spanreducefunds').text() + ",";
+                                $('#chkreducefunds1').prop('checked', true);
+                            }
+                            if (result[i] === $('#spanscopechange').text()) {
+                                // newContractRequest += $('#spanscopechange').text() + ",";
+                                $('#chkscopechange1').prop('checked', true);
+                            }
+
+                            if (result[i] === $('#spanliquidatePO').text()) {
+                                //newContractRequest += $('#spanliquidatePO').text() + ",";
+                                $('#chkliquidatepo1').prop('checked', true);
+                            }
+                            if (result[i] === $('#spanTermination').text()) {
+                                //newContractRequest += $('#spanTermination').text() + ",";
+                                $('#chktermination1').prop('checked', true);
+                            }
+                            if (result[i] === $('#spanchangefundingcode').text()) {
+                                //newContractRequest += $('#spanchangefundingcode').text() + ",";
+                                $('#chkchangefundingcod1').prop('checked', true);
+                            }
+                            if (result[i] === $('#spanassignmentname').text()) {
+                                // newContractRequest += $('#spanassignmentname').text() + ",";
+                                $('#chkassignmentnamechange1').prop('checked', true);
+                            }
+
+                            if (result[i] === $('#spanInflationary').text()) {
+                                // newContractRequest += $('#spanInflationary').text() + ",";
+                                $('#chkinflationaryadjustment1').prop('checked', true);
+                            }
+                            if (result[i] === $('#spanassignmentname').text()) {
+                                // newContractRequest += $('#spanassignmentname').text() + ",";
+                                $('#chkassignmentnamechange1').prop('checked', true);
+                            }
+
+                            if (result[i] === $('#spanmodification').text()) {
+                                // newContractRequest += $('#spanmodification').text() + ",";
+                                $('#chkbudgetmodification1').prop('checked', true);
+                            }
+                            if (result[i] === $('#spanopensolicitationratechange').text()) {
+                                // newContractRequest += $('#chkopensolicitationratechange1').text() + ",";
+                                $('#chkopensolicitationratechange1').prop('checked', true);
+                            }
+                            if (result[i] === $('#spanother2').text()) {
+                                // newContractRequest += $('#spanother2').text() + ",";
+                                $('#chkother1').prop('checked', true);
+                            }
+                        }
+
+                    }
+                    else if (response[0].SolistationRequest != "") {
+                        $('#tblContractRequest').addClass('disabled');
+                        $('#tblnewcontractrequest').addClass('disabled');
+                        $('#tblsolicitationrequest').removeClass('disabled');
+                        $('#chksolicitationreq').prop('checked', true);
+                        var result = response[0].SolistationRequest.split(",");
+                        for (var i = 0; i < result.length; i++) {
+                            if (result[i] === $('#spanopensolicitationratechange').text()) {
+                                // newContractRequest += $('#chkopensolicitationratechange1').text() + ",";
+                                $('#chksolicitationratechange2').prop('checked', true);
+                            }
+                            if (result[i] === $('#spanother3').text()) {
+                                // newContractRequest += $('#spanother2').text() + ",";
+                                $('#chkother2').prop('checked', true);
+                            }
+                        }
+                    }
+
+                    var spandSolicitationDraft = response[0].SolicitationDraft;
+                    var result = spandSolicitationDraft.split('\\');
+                    //alert(result[2]);
+
+                    var spandPriceAnalasys = response[0].PriceAnalasys;
+                    var result1 = spandPriceAnalasys.split('\\');
+                    //alert(result[2]);
+
+                    var spandGrantDocument = response[0].GrantDocument;
+                    var result2 = spandGrantDocument.split('\\');
+                    // alert(result[2]);
+
+                    var spandScoringGuidelines = response[0].Scoringguidelines;
+                    var result3 = spandScoringGuidelines.split('\\');
+                    // alert(result[2]);
+
+                    $("#spandSolicitationDraft").text(result[2]);
+                    $("#spandPriceAnalasys").text(result1[2]);
+                    $("#spandGrantDocument").text(result2[2]);
+                    $("#spandScoringGuidelines").text(result3[2]);
+                },
+                error: function () {
+                    alert('Failed to load dropdown data.');
+                }
+            });
+        }
+    }
+    function GetDocNotes() {
+        const TaskID = localStorage.getItem('TaskID');
+        // alert(TaskID);
+        if (TaskID != null) {
+            // alert(TaskID);
+            //debugger;
+            $.ajax({
+                url: '/Home/GetDocNotes', // Replace 'YourController' with your actual controller name
+                type: 'GET',
+                data: {
+                    TASKID: TaskID
+                },
+                // dataType: "json", // Expected data format
+                success: function (response) {
+                    debugger;
+                    //var dropdown = $('#dServiceArea');
+
+                    //// Empty the dropdown
+                    //dropdown.empty();
+                    //dropdown.append($('<option></option>').val(response[0].ServiceArea).text(response[0].ServiceArea));
+                    if (response != null) {
+                        var attachments = response[0].Attachments.split('\\');
+                        $("#contractMonitor").val(response[0].ContractMonitor);
+                        $("#fileList").text(attachments[2]);
+                        $("#comments").text(response[0].Comments);
+                    }
+                   
+                }
+            });
+        }
+                    
+    }
+    function hidecontrolsbasedonroles() {
+        
+        var username = localStorage.getItem('username');
+        var TaskID = localStorage.getItem('TaskID');
+        var currentroleid = "";
+        // alert(TaskID);
+        if (username != null) {
+            // alert(TaskID);
+            //debugger;
+            $.ajax({
+                url: '/Home/GetUsersbyusername', // Replace 'YourController' with your actual controller name
+                type: 'POST',
+                data: {
+                    username: username
+                },
+                // dataType: "json", // Expected data format
+                success: function (response) {
+                   
+                    $.ajax({
+                        url: '/Home/GetTaskDetails', // Replace 'YourController' with your actual controller name
+                        type: 'GET',
+                        data: {
+                            TASKID: TaskID
+                        },
+                        // dataType: "json", // Expected data format
+                        success: function (response1) {
+                            //var dropdown = $('#dServiceArea');
+                           
+                            //// Empty the dropdown
+                            //dropdown.empty();
+                            //dropdown.append($('<option></option>').val(response[0].ServiceArea).text(response[0].ServiceArea));
+                            currentroleid = response1[0].toroleid;
+                            //alert(currentroleid)
+                            if (currentroleid != null || currentroleid=="") {
+                                debugger;
+                                if (currentroleid != response.roleid) {
+                                    $('#tab1 :input').prop('disabled', true);
+                                    $('#tab2 :input').prop('disabled', true);
+                                    $('#tab3 :input').prop('disabled', true);
+                                    $('#tab4 :input').prop('disabled', true);
+                                    $('#tab5 :input').prop('disabled', true);
+                                }
+                                else {
+                                    $('#tab1 :input').prop('disabled', false);
+                                    $('#tab2 :input').prop('disabled', false);
+                                    $('#tab3 :input').prop('disabled', false);
+                                    $('#tab4 :input').prop('disabled', false);
+                                    $('#tab5 :input').prop('disabled', false);
+                                }
+                            }
+                        },
+                        error: function () {
+                            alert('Failed to load dropdown data.');
+                        }
+                    });
+                    if (response != null) {                       
+                        var roleid = response.roleid;
+                        if(roleid == 1) {
+                            $("#btnReviewer").hide();
+                            $("#btnASC").hide();
+                            $("#role").show();
+                        }                        
+                    }
+                   
+                   
+
+                }
+                
+            });
+        }
+
+    }
+    function GetFundingDetails() {
+        const TaskID = localStorage.getItem('TaskID');
+        if (TaskID != null) {
+            $.ajax({
+                url: '/Home/GetFundingDetails', // Replace 'YourController' with your actual controller name
+                type: 'GET',
+                data: {
+                    TASKID: TaskID
+                },
+                success: function (response) {
+
+
+                    $.each(response, function (index, d) {
+                        const row = `
+                                                                                    <tr>
+                                                                                        <td>${d.Fund}</td>
+                                                                                        <td>${d.CostCenter}</td>
+                                                                                        <td>${d.Expenditure}</td>
+                                                                                        <td>${d.Projects}</td>
+                                                                                        <td>${d.Task}</td>
+                                                                                        <td>${d.SubTask}</td>
+                                                                                        <td>${d.Award}</td>
+                                                                                        <td>${d.Organization}</td>
+                                                                                        <td>${d.FiscalYear}</td>
+                                                                                         <td>${d.Amount}</td>
+                                                                                         <td><input type='button' id='edit_button' value='📝' style='background-color:aliceblue;width:33px'
+                                                                                         title='Edit' class='edit' onclick='edit_row(" +table_len +")'>
+                                                                                         <input type='button' id='save_button"  value='➦' style='background-color:aliceblue;width:33px' class='save' title='Save' onclick='save_row(" +table_len +")'> <input type='button' value='🗑️' class='btn-danger' title='Delete' onclick='delete_row(" + table_len + ")'>
+                                                                                    </tr>
+                                                                                `;
+                        $('#data_tablefunding').append(row);
+                    });
+                },
+                error: function () {
+                    alert('Failed to load dropdown data.');
+                }
+            });
+        }
+    }
+    $(document).ready(function () {
+        
+        GetTaskDetails();
+        GetFundingDetails();
+        GetDocNotes();
+        hidecontrolsbasedonroles();
+        $('#checkbox1').change(function () {
+            if (this.checked) {
+                $('#tblContractRequest').removeClass('disabled');
+                $('#tblnewcontractrequest').addClass('disabled');
+                $('#tblsolicitationrequest').addClass('disabled');
+                $('#chkcontractinnewreq').prop('checked', false);
+                $('#chksolicitationreq').prop('checked', false);
+                solistationRequest = '';
+                newContractRequest = '';
+                if ($('#chkaddfunds').is(':checked')) {
+                    contractActionRequest += $('#spanAddFunds').text() + ",";
+                }
+                if ($('#chktaskorder').is(':checked')) {
+                    contractActionRequest += $('#spanAddFunds').text() + ",";
+                }
+
+                if ($('#chkrenewal').is(':checked')) {
+                    contractActionRequest += $('#spanInflationaryAdj').text() + ",";
+                }
+                if ($('#chkclaim').is(':checked')) {
+                    contractActionRequest += $('#spanClaim').text() + ",";
+                }
+                if ($('#chkchangefundingcode').is(':checked')) {
+                    contractActionRequest += $('#spanchangefundingcode').text() + ",";
+                }
+                if ($('#chkassignmentnamechange').is(':checked')) {
+                    contractActionRequest += $('#AssignmentNameChange').text() + ",";
+                }
+
+                if ($('#chkinflationaryadj').is(':checked')) {
+                    contractActionRequest += $('#spanInflationaryAdj').text() + ",";
+                }
+                if ($('#chkbudgtmodification').is(':checked')) {
+                    contractActionRequest += $('#spanBudgetModification').text() + ",";
+                }
+                if ($('#chkopensolicitationratechange').is(':checked')) {
+                    contractActionRequest += $('#spanopensolicitation').text() + ",";
+                }
+                if ($('#chkother').is(':checked')) {
+                    contractActionRequest += $('#spanOthers').text() + ",";
+                }
+
+                $('#chksolicitationratechange2').prop('checked', false);
+                $('#chkother2').prop('checked', false);
+                $('#chkaddfunds1').prop('checked', false);
+                $('#chktaskorder1').prop('checked', false);
+                $('#chkrenewal1').prop('checked', false);
+                $('#chkclaim1').prop('checked', false);
+                $('#chkreducefunds1').prop('checked', false);
+                $('#chkscopechange1').prop('checked', false);
+                $('#chkliquidatepo1').prop('checked', false);
+                $('#chktermination1').prop('checked', false);
+                $('#chkchangefundingcod1').prop('checked', false);
+                $('#chkassignmentnamechange1').prop('checked', false);
+                $('#chkinflationaryadjustment1').prop('checked', false);
+                $('#chkassignmentnamechange1').prop('checked', false);
+                $('#chkbudgetmodification1').prop('checked', false);
+                $('#chkopensolicitationratechange1').prop('checked', false);
+                $('#chkother1').prop('checked', false);
+                //alert(ContractActionRequest);
+            }
+            else {
+                $('#tblContractRequest').addClass('disabled');
+                contractActionRequest = '';
+
+                $('#chkaddfunds').prop('checked', false);
+                $('#chktaskorder').prop('checked', false);
+                $('#chkrenewal').prop('checked', false);
+                $('#chkclaim').prop('checked', false);
+                $('#chkchangefundingcode').prop('checked', false);
+                $('#chkassignmentnamechange').prop('checked', false);
+                $('#chkinflationaryadj').prop('checked', false);
+                $('#chkbudgtmodification').prop('checked', false);
+                $('#chkopensolicitationratechange').prop('checked', false);
+                $('#chkother').prop('checked', false);
+            }
+        });
+        $('#chkcontractinnewreq').change(function () {
+            if (this.checked) {
+                $('#tblnewcontractrequest').removeClass('disabled');
+                $('#tblContractRequest').addClass('disabled');
+                $('#tblsolicitationrequest').addClass('disabled');
+                $('#checkbox1').prop('checked', false);
+                $('#chksolicitationreq').prop('checked', false);
+                contractActionRequest = '';
+                solistationRequest = '';
+                if ($('#chkaddfunds1').is(':checked')) {
+                    newContractRequest += $('#spanaddfunds1').text() + ",";
+                }
+                if ($('#chktaskorder1').is(':checked')) {
+                    newContractRequest += $('#spanTaskOrder1').text() + ",";
+                }
+
+                if ($('#chkrenewal1').is(':checked')) {
+                    newContractRequest += $('#spanRenewl1').text() + ",";
+                }
+                if ($('#chkclaim1').is(':checked')) {
+                    newContractRequest += $('#spanClaim').text() + ",";
+                }
+                if ($('#chkreducefunds1').is(':checked')) {
+                    newContractRequest += $('#spanreducefunds').text() + ",";
+                }
+                if ($('#chkscopechange1').is(':checked')) {
+                    newContractRequest += $('#spanscopechange').text() + ",";
+                }
+
+                if ($('#chkliquidatepo1').is(':checked')) {
+                    newContractRequest += $('#spanliquidatePO').text() + ",";
+                }
+                if ($('#chktermination1').is(':checked')) {
+                    newContractRequest += $('#spanTermination').text() + ",";
+                }
+                if ($('#chkchangefundingcod1').is(':checked')) {
+                    newContractRequest += $('#spanchangefundingcode').text() + ",";
+                }
+                if ($('#chkassignmentnamechange1').is(':checked')) {
+                    newContractRequest += $('#spanassignmentname').text() + ",";
+                }
+
+                if ($('#chkinflationaryadjustment1').is(':checked')) {
+                    newContractRequest += $('#spanInflationary').text() + ",";
+                }
+                if ($('#chkassignmentnamechange1').is(':checked')) {
+                    newContractRequest += $('#spanassignmentname').text() + ",";
+                }
+
+                if ($('#chkbudgetmodification1').is(':checked')) {
+                    newContractRequest += $('#spanmodification').text() + ",";
+                }
+                if ($('#chkopensolicitationratechange1').is(':checked')) {
+                    newContractRequest += $('#chkopensolicitationratechange1').text() + ",";
+                }
+                if ($('#chkother1').is(':checked')) {
+                    newContractRequest += $('#spanother2').text() + ",";
+                }
+
+                $('#chksolicitationratechange2').prop('checked', false);
+                $('#chkother2').prop('checked', false);
+
+                $('#chkaddfunds').prop('checked', false);
+                $('#chktaskorder').prop('checked', false);
+                $('#chkrenewal').prop('checked', false);
+                $('#chkclaim').prop('checked', false);
+                $('#chkchangefundingcode').prop('checked', false);
+                $('#chkassignmentnamechange').prop('checked', false);
+                $('#chkinflationaryadj').prop('checked', false);
+                $('#chkbudgtmodification').prop('checked', false);
+                $('#chkopensolicitationratechange').prop('checked', false);
+                $('#chkother').prop('checked', false);
+            } else {
+                $('#tblnewcontractrequest').addClass('disabled');
+
+
+                $('#chkaddfunds1').prop('checked', false);
+                $('#chktaskorder1').prop('checked', false);
+                $('#chkrenewal1').prop('checked', false);
+                $('#chkclaim1').prop('checked', false);
+                $('#chkreducefunds1').prop('checked', false);
+                $('#chkscopechange1').prop('checked', false);
+                $('#chkliquidatepo1').prop('checked', false);
+                $('#chktermination1').prop('checked', false);
+                $('#chkchangefundingcod1').prop('checked', false);
+                $('#chkassignmentnamechange1').prop('checked', false);
+                $('#chkinflationaryadjustment1').prop('checked', false);
+                $('#chkassignmentnamechange1').prop('checked', false);
+                $('#chkbudgetmodification1').prop('checked', false);
+                $('#chkopensolicitationratechange1').prop('checked', false);
+                $('#chkother1').prop('checked', false);
+            }
+        });
+        $('#chksolicitationreq').change(function () {
+            if (this.checked) {
+                $('#tblsolicitationrequest').removeClass('disabled');
+                $('#tblnewcontractrequest').addClass('disabled');
+                $('#tblContractRequest').addClass('disabled');
+                $('#checkbox1').prop('checked', false);
+                $('#chkcontractinnewreq').prop('checked', false);
+                ContractActionRequest = '';
+                newContractRequest = '';
+                if ($('#chksolicitationratechange2').is(':checked')) {
+                    solistationRequest += $('#spanopensolicitationratechange').text() + ",";
+                }
+                if ($('#chkother2').is(':checked')) {
+                    solistationRequest += $('#spanother3').text() + ",";
+                }
+
+                $('#chkaddfunds').prop('checked', false);
+                $('#chktaskorder').prop('checked', false);
+                $('#chkrenewal').prop('checked', false);
+                $('#chkclaim').prop('checked', false);
+                $('#chkchangefundingcode').prop('checked', false);
+                $('#chkassignmentnamechange').prop('checked', false);
+                $('#chkinflationaryadj').prop('checked', false);
+                $('#chkbudgtmodification').prop('checked', false);
+                $('#chkopensolicitationratechange').prop('checked', false);
+                $('#chkother').prop('checked', false);
+
+                $('#chkaddfunds1').prop('checked', false);
+                $('#chktaskorder1').prop('checked', false);
+                $('#chkrenewal1').prop('checked', false);
+                $('#chkclaim1').prop('checked', false);
+                $('#chkreducefunds1').prop('checked', false);
+                $('#chkscopechange1').prop('checked', false);
+                $('#chkliquidatepo1').prop('checked', false);
+                $('#chktermination1').prop('checked', false);
+                $('#chkchangefundingcod1').prop('checked', false);
+                $('#chkassignmentnamechange1').prop('checked', false);
+                $('#chkinflationaryadjustment1').prop('checked', false);
+                $('#chkassignmentnamechange1').prop('checked', false);
+                $('#chkbudgetmodification1').prop('checked', false);
+                $('#chkopensolicitationratechange1').prop('checked', false);
+                $('#chkother1').prop('checked', false);
+
+            } else {
+                $('#tblsolicitationrequest').addClass('disabled');
+                $('#chksolicitationratechange2').prop('checked', false);
+                $('#chkother2').prop('checked', false);
+            }
+        });
+        // GetColumnsForServiceArea();
+    });
+</script>
+</body>
+</html>

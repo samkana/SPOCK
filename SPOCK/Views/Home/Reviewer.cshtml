@@ -1,0 +1,105 @@
+﻿@{
+    ViewBag.Title = "Requests";
+    Layout = "~/Views/Shared/_Layout.cshtml"; // Or your layout file
+}
+
+<div class="container mt-4">
+    <h2 class="mb-4">Pending Requests</h2>
+    <div class="row" id="cardsContainer">
+        <!-- Cards will be inserted here dynamically -->
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        $(document).ready(function () {
+            loadRequests();
+        });
+
+        function loadRequests() {
+            $.ajax({
+                url: '@Url.Action("GetRequests", "Home")', // API endpoint
+                type: 'GET',
+                success: function (data) {
+                    $("#cardsContainer").empty();
+
+                    $.each(data, function (index, item) {
+                        let cardHtml = `
+                            <div class="col-md-4 mb-4">
+                                <div class="card shadow-sm h-100">
+                                    <div class="card-body">
+                                        <h5 class="card-title">${item.Title}</h5>
+                                        <p class="card-text"><strong>ID:</strong> ${item.Id}</p>
+                                        <p class="card-text"><strong>Description:</strong> ${item.Description}</p>
+
+                                        <!-- Comments textbox -->
+                                        <textarea class="form-control mb-2"
+                                                  id="comments_${item.Id}"
+                                                  placeholder="Enter comments..."
+                                                  oninput="toggleButtons(${item.Id})"></textarea>
+
+                                        <div class="d-flex justify-content-between">
+                                            <button id="approveBtn_${item.Id}"
+                                                    class="btn btn-success btn-sm"
+                                                    onclick="submitAction(${item.Id}, 'Approve')"
+                                                    disabled>
+                                                Approve
+                                            </button>
+
+                                            <button id="rejectBtn_${item.Id}"
+                                                    class="btn btn-danger btn-sm"
+                                                    onclick="submitAction(${item.Id}, 'Reject')"
+                                                    disabled>
+                                                Reject
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        `;
+
+                        $("#cardsContainer").append(cardHtml);
+                    });
+                },
+                error: function () {
+                    alert("Error loading requests.");
+                }
+            });
+        }
+
+        function toggleButtons(id) {
+            let comments = $("#comments_" + id).val().trim();
+            let approveBtn = $("#approveBtn_" + id);
+            let rejectBtn = $("#rejectBtn_" + id);
+
+            if (comments.length > 0) {
+                approveBtn.prop("disabled", false);
+                rejectBtn.prop("disabled", false);
+            } else {
+                approveBtn.prop("disabled", true);
+                rejectBtn.prop("disabled", true);
+            }
+        }
+
+        function submitAction(id, action) {
+            let comments = $("#comments_" + id).val().trim();
+
+            $.ajax({
+                url: '@Url.Action("UpdateStatus", "Home")',
+                type: 'POST',
+                data: {
+                    id: id,
+                    actionType: action,
+                    comments: comments
+                },
+                success: function (response) {
+                    alert("Request " + action + "d successfully!");
+                    loadRequests(); // reload data after action
+                },
+                error: function () {
+                    alert("Error while updating request.");
+                }
+            });
+        }
+    </script>
+}

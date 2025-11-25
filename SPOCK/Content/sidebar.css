@@ -1,0 +1,66 @@
+﻿/* Navbar */
+.sidebar-navbar-inverse {
+    background: linear-gradient(180deg, #1e3c72, #2a5298);
+   
+}
+.sidebar-navbar-inverse .navbar-nav > li > a:hover,
+.sidebar-navbar-inverse .navbar-nav > li > a:focus {
+  color: #ffffff;
+  background-color: rgba(255, 255, 255, 0.2);
+}
+.sidebar-navbar-container {
+  margin-left: 0;
+  padding-left: 20px;
+}
+/* Sidebar */
+.sidebar-layout {
+  padding-left: 266px;
+}
+.sidebar-body-content {
+  margin: 0;
+  padding: 15px;
+}
+.sidebar-aside-content {
+  z-index: 1000;
+  position: fixed;
+  left: 150px;
+  width: 150px;
+  height: 100%;
+  margin-left: -150px;
+  overflow-y: auto;
+  background-color:lightblue;
+  border-color:teal;
+}
+.sidebar-nav {
+  position: absolute;
+  top: 0;
+  width: 150px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.sidebar-nav li {
+  line-height: 40px;
+  text-indent: 20px;
+}
+.sidebar-nav li  {
+  display: block;
+  text-decoration: none;
+  color: black;
+}
+.sidebar-nav li :hover {
+  text-decoration: none;
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.2);
+}
+.sidebar-nav li :active,
+.sidebar-nav li :focus {
+    color:white;
+    font-weight:700;
+  text-decoration: none;
+}
+.navbar-brand{
+    font-size:43px;
+    font-family:fantasy;
+}
+/*# sourceMappingURL=sidebar.css.map */

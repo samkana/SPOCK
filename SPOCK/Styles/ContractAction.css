@@ -1,0 +1,17 @@
+﻿/* Make table body background navy blue and text white */
+#tblPCInfo tbody tr {
+    background‑color: #001f3f; /* navy blue */
+    color: #ffffff; /* white text */
+}
+
+/* Header row background a slightly lighter navy for contrast */
+#tblPCInfo thead th {
+    background‑color: #003366; /* dark navy */
+    color: #ffffff;
+}
+
+/* Optional: Hover effect for rows */
+#tblPCInfo tbody tr:hover {
+    background-color: #00509e; /* lighter navy on hover */
+    color: #ffffff;
+}

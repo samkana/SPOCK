@@ -1,0 +1,1429 @@
+﻿@{
+    Layout = "/Views/Shared/_Layout.cshtml"; // If you're using a layout page, otherwise remove this line.
+}
+
+
+
+
+<div id="container">
+    <div class="left-section">
+        <div class="search-wrapper">
+            <input type="text" class="searchboxcss" placeholder="Search..." />
+            <img src="https://images-na.ssl-images-amazon.com/images/I/41gYkruZM2L.png" alt="search icon" id="imgsearch">
+        </div>
+
+
+        <select id="save-options" class="selectnew" style="margin-left:300px">
+            <option value="save">Save</option>
+            <option value="save-as">Save As</option>
+        </select>
+    </div>
+    <div id="saveAsContainer">
+
+        <input type="text" id="fileName" placeholder="Enter file name here">
+        <button id="saveButton">Save</button>
+    </div>
+
+    <div class="row" id="SearchPanel" style="display:none">
+
+        <select name="srchboxesin" class="select" required>
+            <option value=""></option>
+        </select>
+        <select name="srchboxesby" class="select" required>
+            <option value=""></option>
+        </select>
+        <input type="text" class="searchedvalue" placeholder="Search..." name="txtSearchText" required />
+        <button name="btnadd" class="btn btn-success mt-3"> ➕</button>
+        @*<button name="btnremove" class="btn btn-danger mt-3"> 🗑️</button>*@
+        <select name="drpRelation" class="dropdown">
+            <option value="AND">AND</option>
+            <option value="OR">OR</option>
+        </select>
+
+
+    </div>
+
+    <div id="dynamicContainer" class="mainContainer">
+
+    </div>
+
+
+</div>
+
+<div>
+    <button id="btnSearch" class="btn mt-3" style="background: linear-gradient(180deg, #1e3c72, #2a5298); color:white">Search</button>
+</div>
+<div>
+    <button class="btn mt-3" style="background: linear-gradient(180deg, #1e3c72, #2a5298); color:white;display:flex;float:right" id="btnaddtask">Create Task</button>
+</div>
+<div class="dropdown" style="margin-left:211px">
+    <button class="btn btn-secondary dropdown-toggle icon‑menu" style="background-color: #2a5298;color:white;font-weight:700" type="button" id="columnToggleButton" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+        Show Columns
+    </button>
+    <div class="dropdown-menu" aria-labelledby="columnToggleButton" id="columnVisibilityMenu">
+        <div class="form-check">
+            <input type="checkbox" class="form-check-input toggle-vis" data-colindex="0" checked>
+            <label class="form-check-label">ID</label>
+        </div>
+        <div class="form-check">
+            <input type="checkbox" class="form-check-input toggle-vis" data-colindex="1" checked>
+            <label class="form-check-label">Service Area</label>
+        </div>
+        <div class="form-check">
+            <input type="checkbox" class="form-check-input toggle-vis" data-colindex="2" checked>
+            <label class="form-check-label">Contract Number</label>
+        </div>
+        <div class="form-check">
+            <input type="checkbox" class="form-check-input toggle-vis" data-colindex="3" checked>
+            <label class="form-check-label">Contract Type</label>
+        </div>
+        <div class="form-check">
+            <input type="checkbox" class="form-check-input toggle-vis" data-colindex="4" checked>
+            <label class="form-check-label">Supplier ID</label>
+        </div>
+        <div class="form-check">
+            <input type="checkbox" class="form-check-input toggle-vis" data-colindex="5" checked>
+            <label class="form-check-label">Supplier Name</label>
+        </div>
+        <div class="form-check">
+            <input type="checkbox" class="form-check-input toggle-vis" data-colindex="6" checked>
+            <label class="form-check-label">Supplier Email</label>
+        </div>
+        <div class="form-check">
+            <input type="checkbox" class="form-check-input toggle-vis" data-colindex="7" checked>
+            <label class="form-check-label">Supplier Address</label>
+        </div>
+        <div class="form-check">
+            <input type="checkbox" class="form-check-input" id="toggle-all">
+            <label class="form-check-label">Show all</label>
+        </div>
+    </div>
+    </div>
+<table id="contractsTable" style="width:100%">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Service Area</th>
+            <th>Contract Number</th>
+            <th>Contract Type</th>
+            <th>Supplier ID</th>
+            @*<th>Supplier Name</th>
+                <th>Supplier Email</th>
+                <th>Supplier Address</th>*@
+        </tr>
+        <tr>
+            <th><input type="text" placeholder="Search ID" /></th>
+            <th><input type="text" placeholder="Search Service Area" /></th>
+            <th><input type="text" placeholder="Search Contract Number" /></th>
+            <th><input type="text" placeholder="Search Contract Type" /></th>
+            <th><input type="text" placeholder="Search Supplier ID" /></th>
+            @*<th><input type="text" placeholder="Search Supplier Name" /></th>
+                <th><input type="text" placeholder="Search Supplier Email" /></th>
+                <th><input type="text" placeholder="Search Supplier Address" /></th>*@
+        </tr>
+    </thead>
+    <tbody></tbody>
+</table>
+<div id="tblUpdatePcInfo">
+
+</div>
+<div id="popupOverlay" class="overlay" style="display:none">
+    <div class="popup">
+        <button class="closeBtn">&times;</button>
+        <h2>Save As</h2>
+        <input type="text" id="fileName" placeholder="Enter file name" />
+        <button class="btn mt-3" style="background: linear-gradient(180deg, #1e3c72, #2a5298); color:white" id="popupSaveBtn">💾 Save</button>
+    </div>
+</div>
+<div id="grid"></div>
+<script src="script.js"></script>
+<style type="text/css">
+
+    /*//layout css*/
+    .a {
+        color: white;
+        font-weight: 700;
+        cursor: pointer;
+    }
+
+    .sidebar-menu li {
+        padding: 12px 15px;
+        margin-bottom: 8px;
+        border-radius: 6px;
+        cursor: pointer;
+        transition: background 0.3s ease, transform 0.1s ease;
+    }
+
+        .sidebar-menu li:hover {
+            background: rgba(255, 255, 255, 0.15);
+            transform: scale(1.02);
+        }
+
+        .sidebar-menu li.active {
+            background: rgba(255, 255, 255, 0.25);
+            font-weight: 600;
+        }
+
+    .sidebar {
+        position: fixed;
+        left: 0;
+        top: 0;
+        width: 240px;
+        height: 100vh;
+        background: linear-gradient(180deg, #1e3c72, #2a5298); /* nice blue gradient */
+        color: #fff;
+        display: flex;
+        flex-direction: column;
+        align-items: start;
+        padding: 20px;
+        box-shadow: 4px 0 10px rgba(0, 0, 0, 0.2);
+        font-family: 'Poppins', sans-serif;
+    }
+    /* Background overlay */
+    .overlay {
+        display: none; /* Hidden by default */
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.5);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        z-index: 9999;
+    }
+
+    /* Popup box */
+    .popup {
+        position: relative;
+        background: #fff;
+        padding: 30px 25px 25px;
+        border-radius: 12px;
+        width: 350px;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+        text-align: center;
+        animation: fadeIn 0.3s ease;
+    }
+
+    /* Smooth entrance animation */
+    @@keyframes fadeIn {
+        from {
+            transform: scale(0.9);
+            opacity: 0;
+        }
+
+        to {
+            transform: scale(1);
+            opacity: 1;
+        }
+    }
+
+    /* Close button (top right) */
+    .closeBtn {
+        position: absolute;
+        top: 8px;
+        right: 10px;
+        background: none;
+        border: none;
+        font-size: 22px;
+        font-weight: bold;
+        color: #333;
+        cursor: pointer;
+    }
+
+        .closeBtn:hover {
+            color: red;
+        }
+
+    /* Textbox */
+    #fileName {
+        width: 100%;
+        padding: 10px;
+        border: 1px solid #ccc;
+        border-radius: 6px;
+        margin-top: 15px;
+        font-size: 15px;
+    }
+
+    /* Save button */
+    #popupSaveBtn {
+        margin-top: 20px;
+        background: #007bff;
+        color: white;
+        border: none;
+        padding: 10px 20px;
+        border-radius: 6px;
+        cursor: pointer;
+        font-size: 15px;
+        transition: background 0.2s ease;
+    }
+
+        #popupSaveBtn:hover {
+            background: #0056b3;
+        }
+
+    /* Demo button */
+    #openPopupBtn {
+        margin: 40px;
+        padding: 10px 15px;
+    }
+
+    @@keyframes fadeIn {
+        from {
+            opacity: 0;
+            transform: scale(0.95);
+        }
+
+        to {
+            opacity: 1;
+            transform: scale(1);
+        }
+    }
+
+    .popup input {
+        width: 100%;
+        padding: 8px;
+        margin: 10px 0 15px;
+        border-radius: 6px;
+        border: 1px solid #ccc;
+    }
+
+    .popup button {
+        background-color: #28a745;
+        color: white;
+        border: none;
+        padding: 8px 20px;
+        border-radius: 6px;
+        cursor: pointer;
+    }
+
+        .popup button:hover {
+            background-color: #218838;
+        }
+
+    .left-section {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    @@media (max-width: 600px) {
+        .rowDiv {
+            flex-direction: column;
+            align-items: stretch;
+        }
+
+        .icon-btn {
+            width: 100%;
+        }
+    }
+
+    .search-wrapper {
+        position: relative;
+        display: flex;
+        align-items: center;
+    }
+
+    .rowDiv select,
+    .rowDiv input[type="text"] {
+        padding: 8px 10px;
+        border: 1px solid #aaa;
+        border-radius: 6px;
+        font-size: 14px;
+        flex: 1; /* make inputs adapt evenly */
+        min-width: 120px;
+    }
+
+    .rowDiv input[type="text"] {
+        flex: 2; /* textbox a bit wider */
+    }
+
+    #mainContainer {
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+        max-width: 900px;
+        margin: 0 auto;
+    }
+
+    .rowDiv {
+        display: flex;
+        flex-wrap: wrap; /* allows wrapping on smaller screens */
+        align-items: center;
+        gap: 10px; /* spacing between elements */
+        padding: 12px;
+        border: 1px solid #ccc;
+        border-radius: 10px;
+        background-color: #fff;
+        box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    }
+
+    .selectnew {
+        height: 38px;
+        min-width: 150px;
+        border: 2px solid #1e3c72; /* linear-gradient(180deg, #1e3c72, #2a5298);*/
+        border-radius: 8px;
+        font-size: 14px;
+        padding: 0 10px;
+        background: white;
+    }
+
+    #imgsearch {
+        position: absolute;
+        right: 10px;
+        width: 18px;
+        height: 18px;
+        cursor: pointer;
+    }
+
+    .error {
+        border: 2px solid red;
+    }
+
+    .success {
+        border: 2px solid green;
+    }
+
+    .username {
+        font-size: 16px;
+        color: teal;
+    }
+
+    .logout-btn {
+        padding: 5px 10px;
+        font-size: 14px;
+        color: #fff;
+        background-color: #007bff;
+        border: none;
+        border-radius: 4px;
+        cursor: pointer;
+        transition: background-color 0.3s ease;
+    }
+
+        .logout-btn:hover {
+            background-color: #0056b3;
+        }
+
+    .user-info {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        float: right;
+    }
+
+    #saveAsContainer {
+        display: none; /* Initially hidden */
+        margin-top: 10px;
+    }
+
+    #fileName {
+        font-family: Arial, sans-serif;
+        font-size: 14px;
+    }
+
+    .custom-select {
+        position: relative;
+        width: 250px;
+        margin-top: -18px;
+    }
+
+    .selectnew {
+        width: 30%;
+        height: 50px;
+        padding: 10px 15px;
+        border: 2px solid #1e3c72; /* linear-gradient(180deg, #1e3c72, #2a5298);*/
+        border-radius: 8px;
+        background-color: #fff;
+        color: #333;
+        font-size: 16px;
+        appearance: none;
+        cursor: pointer;
+        outline: none;
+        transition: border-color 0.3s ease;
+    }
+
+        .selectnew:hover {
+            border-color: #4e47d6;
+        }
+
+        .selectnew:focus {
+            border-color: #3b32b3;
+            box-shadow: 0 0 5px rgba(59, 50, 179, 0.5);
+        }
+
+    .custom-select::after {
+        content: '▼';
+        position: absolute;
+        top: 50%;
+        right: 15px;
+        transform: translateY(-50%);
+        pointer-events: none;
+        color: #6c63ff;
+        font-size: 14px;
+    }
+
+    .button {
+        height: 3rem;
+        position: absolute;
+        top: 12.5rem;
+        right: 103rem;
+        transition: all .1s;
+        transition-delay: .1s;
+    }
+
+        .button:hover {
+            cursor: pointer;
+        }
+
+    .searchButton {
+        width: 40px;
+        height: 36px;
+        border: 1px solid #9e0098;
+        background: #9e0098;
+        text-align: center;
+        color: #eeeeee;
+        border-radius: 0 5px 5px 0;
+        cursor: pointer;
+        font-size: 20px;
+    }
+
+    #search-container {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .row {
+        display: flex;
+        align-items: center;
+        margin-top: 20px;
+    }
+
+    #container {
+        margin: 20px;
+    }
+
+    #dynamicContainer {
+        margin: 20px;
+    }
+
+    button {
+        margin-right: 5px;
+        cursor: pointer;
+    }
+
+    .search-box {
+        margin-right: 10px;
+        padding: 5px;
+    }
+
+    .searchedvalue {
+        width: 100%;
+        padding: 12px;
+        border: none;
+        border-radius: 10px;
+        background: rgba(255,255,255,0.2);
+        box-shadow: 0 4px 25px rgba(0,0,0,0.1);
+        backdrop-filter: blur(10px);
+        font-size: 16px;
+        color: #333;
+        transition: background 0.3s ease,box-shadow 0.3s ease;
+    }
+
+    .select {
+        width: 100%;
+        padding: 12px;
+        border: none;
+        border-radius: 10px;
+        background: rgba(255,255,255,0.2);
+        box-shadow: 0 4px 25px rgba(0,0,0,0.1);
+        backdrop-filter: blur(10px);
+        font-size: 16px;
+        color: #333;
+        transition: background 0.3s ease,box-shadow 0.3s ease;
+    }
+
+    .searchboxcss {
+        width: 440px;
+        height: 38px;
+        padding: 0 35px 0 12px;
+        border-radius: 8px;
+        border: 1px solid #ccc;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        font-size: 14px;
+    }
+
+    .search-box input {
+        padding: 5px;
+        width: 150px;
+    }
+
+    button {
+        cursor: pointer;
+        padding: 5px;
+        border: none;
+        background-color: #f0f0f0;
+        border-radius: 5px;
+    }
+
+        button:hover {
+            background-color: #dcdcdc;
+        }
+
+    /* input[type="text"] {
+        width: 100%;
+        padding: 12px;
+        border: none;
+        border-radius: 10px;
+        background: rgba(255,255,255,0.2);
+        box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        backdrop-filter: blur(10px);
+        font-size: 16px;
+        color: #333;
+        transition: background 0.3s ease,box-shadow 0.3s ease;
+    }*/
+
+    /*search boc css*/
+
+    /* contracts new tale css*/
+
+    /* Make sure the table uses collapse so borders align properly */
+    #contractsTable,
+    #contractsTable th,
+    #contractsTable td {
+        border-collapse: collapse;
+        border: 1px solid #003366; /* dark navy border colour */
+        padding: 8px;
+        vertical-align: middle;
+    }
+
+        /* Header styling */
+        #contractsTable thead th {
+            background-color: #003366; /* dark navy */
+            color: #ffffff; /* white text */
+            text-align: left; /* align header text */
+        }
+
+        /* Filters row styling (inputs) */
+        #contractsTable thead tr:eq(1) th input {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 4px;
+            border: 1px solid #00509e; /* slightly lighter navy */
+            background-color: #f4f7fb;
+        }
+
+        /* Body row styling */
+        #contractsTable tbody tr {
+            background-color: #001f3f; /* navy blue body row */
+            color: #ffffff;
+        }
+
+            /* Alternate row colour for readability */
+            #contractsTable tbody tr:nth-child(even) {
+                background-color: #002b55; /* slightly lighter navy */
+            }
+
+            /* Hover effect */
+            #contractsTable tbody tr:hover {
+                background-color: #00509e; /* hover navy highlight */
+                color: #ffffff;
+            }
+
+    /* Pagination and other controls (optional) */
+    .dataTables_wrapper .dataTables_length,
+    .dataTables_wrapper .dataTables_filter,
+    .dataTables_wrapper .dataTables_info,
+    .dataTables_wrapper .dataTables_paginate {
+        color: #003366;
+    }
+
+    /* Filters row bottom border to separate from headings */
+    #contractsTable thead tr:eq(1) {
+        border-bottom: 2px solid #003366;
+    }
+
+    /* Ensure no spacing/misalignment issues */
+    #contractsTable {
+        width: 100% !important;
+        box-sizing: border-box;
+    }
+
+
+
+</style>
+<script type="text/javascript">
+    $('.closeBtn').click(function () {
+        $('#popupOverlay').fadeOut();
+        $('#save-options').val('Save');
+
+    });
+    $('#btnaddtask').click(function () {
+        localStorage.removeItem('TaskID');
+        window.location.href = "/Home/CreateTask";
+    });
+    $('#save-options').change(function () {
+        // const dropdown = document.getElementById("saveOptions");
+        const overlay = document.getElementById("popupOverlay");
+        const popupSaveBtn = document.getElementById("popupSaveBtn");
+        const fileNameInput = document.getElementById("fileName");
+        if ($(this).val() === 'save-as') {
+            $('#popupOverlay').fadeIn();
+
+            // $('#saveAsContainer').show(); // Show the textbox and button
+        } else {
+            $('#saveAsContainer').hide(); // Hide the textbox and button
+        }
+    });
+
+    $('#popupSaveBtn').click(function () {
+        const overlay = document.getElementById("popupOverlay");
+        const popupSaveBtn = document.getElementById("popupSaveBtn");
+        const fileNameInput = document.getElementById("fileName");
+        const fileName = $('#fileName').val().trim();
+        if (fileNameInput) {
+            // alert(`File saved as: ${fileName}`);
+        } else {
+            alert('Please enter a file name.');
+        }
+        let Searchin = [];
+        let Searchby = [];
+        let txtsearchvalue = [];
+        var requestBody;
+        $('select[name="srchboxesin"]').each(function () {
+            Searchin.push($(this).find('option:selected').text()); // Get the selected value
+        });
+
+        $('select[name="srchboxesby"]').each(function () {
+            Searchby.push($(this).find('option:selected').text()); // Get the selected value
+        });
+
+        $('input[type="text"][name="txtSearchText"]').each(function () {
+            // Perform actions on each selected textbox
+            txtsearchvalue.push($(this).val()); // Get the selected value
+        });
+        $.ajax({
+            url: '/Home/SaveViewScript', // Replace 'YourController' with your actual controller name
+            type: 'GET',
+            data: {
+                SearchIn: Searchin,
+                SearchBy: Searchby,
+                SearchValue: txtsearchvalue,
+                ViewName: fileName,
+                UserId: "santhosh@gmail.com"
+
+
+            },
+            traditional: true,
+            success: function (data) {
+                //alert(data + "created");
+                var anchor = $('<a></a>');
+
+                // Set attributes for the anchor tag
+                anchor.attr('id', 'ancView'); // Set the URL
+                anchor.attr('target', '_blank'); // Open in a new tab (optional)
+                anchor.text(data); // Set the text for the link
+                anchor.css('color', 'white');
+                anchor.css('font-weight', '700');
+                //$('#masterdiv').append('<li>'+{ anchor }+' 1</li>');
+                $('#masterdiv').append(anchor);
+                overlay.classList.remove("show");
+                $('#save-options').val('Save');
+                $('#popupOverlay').fadeOut();
+            },
+            error: function () {
+                alert('Failed to load dropdown data.');
+            }
+        });
+    });
+    $(document).ready(function () {
+        //debugger;
+        const username = localStorage.getItem('username'); // Retrieve value from localStorage
+        if (username) {
+            $('#spnuserid').text(username); // Display the username
+        }
+        getcontracts()
+       // GetContractActiononload();
+        GetUserViews();
+        //NEED TO UNCOMMENT AFTER TEST
+        $(document).on('click', 'a', function (event) {
+            //debugger;
+            //var anchorText = $('#ancView').text();
+            var anchorid = $(this).attr('id');
+            var id = "#" + anchorid
+
+
+            var anchorText = $(id).text();
+
+            GetuserdefinedView(anchorText);
+            GetSearchParams(anchorText);
+        });
+        $('#imgsearch').click(function () {
+            $('#SearchPanel').show();
+            $('#btnsearch').show();
+        });
+
+        $('#btnSearch').click(function () {
+
+
+            const dropdown1 = $('select[name="srchboxesin"]');
+            if (dropdown1.val() === '') {
+                dropdown1.css('border-color', 'red');
+
+                alert('Please select Search IN!');
+                return false;
+            } else {
+                dropdown1.addClass('success');
+                //return true;
+                //alert('Validation successful!');
+            }
+
+            const dropdown2 = $('select[name="srchboxesby"]');
+
+            if (dropdown2.val() === '') {
+                dropdown2.css('border-color', 'red');
+
+                alert('Please select Search By!');
+                return false;
+            } else {
+                dropdown2.addClass('success');
+                //return true;
+                //alert('Validation successful!');txtSearchText
+            }
+            const SEARCHVALUE = $('input[type="text"][name="txtSearchText"]');
+
+            if (SEARCHVALUE.val() === '') {
+                SEARCHVALUE.css('border-color', 'red');
+                alert('Please select Search IN!');
+                return false;
+            } else {
+                SEARCHVALUE.addClass('success');
+                //return true;
+                //alert('Validation successful!');txtSearchText
+            }
+            let Searchin = [];
+            let Searchby = [];
+            let txtsearchvalue = [];
+            var requestBody;
+            $('select[name="srchboxesin"]').each(function () {
+                Searchin.push($(this).find('option:selected').text()); // Get the selected value
+            });
+
+            $('select[name="srchboxesby"]').each(function () {
+                Searchby.push($(this).find('option:selected').text()); // Get the selected value
+            });
+
+            $('input[type="text"][name="txtSearchText"]').each(function () {
+                // Perform actions on each selected textbox
+                txtsearchvalue.push($(this).val()); // Get the selected value
+            });
+
+            GetContractAction(Searchin, Searchby, txtsearchvalue)
+            //            $.ajax({
+            //                url: '/Home/GetContractActionSearchResults', // Replace 'YourController' with your actual controller name
+            //                type: 'GET',
+            //                success: function (data) {
+            //                    $("#dtContractActionsrchresults tbody").empty();
+            //                    // Loop through the data and append rows
+            //                    data.forEach(function (user) {
+            //                        const row = `
+            //    <tr>
+            //            <td>${user.ServiceArea}</td>
+            //            <td>${user.ContractNumber}</td>
+            //             <td>${user.ContractType}</td>
+            // <td>${user.BriefDescription}</td>
+            //  <td>${user.ExtendedDescription}</td>
+            // <td>${user.SupplierID}</td>
+            // <td>${user.SupplierName}</td>
+            // <td>${user.SupplierEmail}</td>
+            //<td>${user.SupplierAddress}</td>
+
+            //          </tr>
+            //        `;
+            //                        $("#dtContractActionsrchresults tbody").append(row);
+            //                    });
+            //                },
+            //                error: function () {
+            //                    alert("Failed to fetch data.");
+            //                },
+            //            });
+        });
+        fillSearchin();
+        Fillsrchboxesby();
+        // Add new search box
+        $(document).on('click', 'button[name="btnadd"]', function () {
+
+
+            const newSearchBox = `
+     <div class="row">
+      <select  name="srchboxesin"  class="select">
+     <option value=""></option>
+ </select>
+ <select  name="srchboxesby" class="select">
+     <option value=""></option>
+ </select>
+    <input type="text" class="searchedvalue" placeholder="Search..." name="txtSearchText">
+    <button name="btnadd" class="btn btn-success mt-3"> ➕</button>
+    <button name="btnremove" class="btn btn-danger mt-3"> 🗑️</button>
+    <select name="drpRelation"  class="dropdown">
+    <option value="">AND</option>
+     <option value="">OR</option>
+</select>
+
+
+</div>`;
+            $('#container').append(newSearchBox);
+            fillSearchin()
+            Fillsrchboxesby();
+        });
+
+        // Delete a search box
+        $(document).on('click', 'button[name="btnremove"]', function () {
+            $(this).closest('.row').remove();
+        });
+
+    });
+
+    // dropdown filling
+    function fillSearchin() {
+        $.ajax({
+            url: '/Home/GetColumnsForSearchIN', // Replace 'YourController' with your actual controller name
+            type: 'GET',
+            success: function (data) {
+                var dropdown = $('select[name="srchboxesin"]');
+                dropdown.empty(); // Clear existing options
+                dropdown.append('<option value=""></option>'); // Default option
+
+                $.each(data, function (index, item) {
+                    dropdown.append('<option value="' + item.ColumnID + '">' + item.ColumnName + '</option>');
+                });
+            },
+            error: function () {
+                alert('Failed to load dropdown data.');
+            }
+        });
+    }
+
+    function Fillsrchboxesby() {
+        $.ajax({
+            url: '/Home/GetColumnsForSearchBy', // Replace 'YourController' with your actual controller name
+            type: 'GET',
+            success: function (data) {
+                var dropdown = $('select[name = "srchboxesby"]');
+                dropdown.empty(); // Clear existing options
+                dropdown.append('<option value=""></option>'); // Default option
+
+                $.each(data, function (index, item) {
+                    dropdown.append('<option value="' + item.ColumnID + '">' + item.ColumnName + '</option>');
+                });
+            },
+            error: function () {
+                alert('Failed to load dropdown data.');
+            }
+        });
+    }
+
+    function GetUserViews() {
+        $.ajax({
+            url: '/Home/GetViewNamesbyUserid', // Replace 'YourController' with your actual controller name
+            type: 'GET',
+            data: { userid: "santhosh@gmail.com" },
+            success: function (Response) {
+
+                //debugger;
+
+                $.each(JSON.parse(Response.data), function (key, value) {
+
+                    let ul = $('<ul></ul>');
+                    ul.attr('id', 'linew');
+                    ul.attr('class', 'sidebar-menu');
+                    let anchor = $('<a></a>');
+                    anchor.attr('class', 'a');
+
+                    // Set attributes for the anchor tag
+                    anchor.attr('id', 'ancView_' + key + '');
+                    anchor.attr('target', '_blank'); // Open in a new tab
+                    anchor.attr('name', 'viewname');
+                    anchor.text(value.ViewName); // Set the text for the link
+                    // Add padding-top dynamically to all anchor tags
+                    // anchor.css('color', 'teal');
+                    // Append the anchor tag to a specific element in the DOM
+                    var lineBreak = $('<br>');
+                    ul.append(anchor);
+
+                    $('#masterdiv').append(ul);
+
+                })
+            },
+            //alert(key);
+            //const anchor = $('<a></a>')
+            //    .text(value.ViewName)
+            //        .id("ancView")      // Set the text content
+            //       // Optional: Add a class for styling
+
+            //    // Append the anchor tag to a container
+            //    $('#masterdiv').append(anchor);
+            //    // console.log("Key: " + key + ", Value: " + value);
+
+            //});
+
+
+
+            //$.each(Response.data, function (key, value) {
+            //    // console.log('Key:', key, 'Value:', value);
+
+            //    var A = key;
+            //    alert(A);
+            //    if (key === "ViewName") {
+            //        alert(key);
+            //        //const anchor = $('<a></a>')
+            //        //    .text(item.value)
+            //        //    .id("ancView")      // Set the text content
+            //        //    .addClass('dynamic-link'); // Optional: Add a class for styling
+
+            //        //// Append the anchor tag to a container
+            //        //$('#masterdiv').append(anchor);
+            //    }
+
+            //});
+            //Response.data.forEach(function (item) {
+            //    // Create an anchor tag
+            //    const anchor = $('<a></a>')
+            //        .text(item.ViewName)
+            //        .id("ancView")      // Set the text content
+            //        .addClass('dynamic-link'); // Optional: Add a class for styling
+
+            //    // Append the anchor tag to a container
+            //    $('#masterdiv').append(anchor);
+            //});
+
+            error: function () {
+                alert('Failed to load dropdown data.');
+            }
+        });
+    }
+    function getSearchResults() {
+        let values = [];
+        $('select[name="srchboxesin"]').each(function () {
+            values.push($(this).val()); // Get the selected value
+        });
+        console.log(values); // Output the array of selected values
+        alert("Selected values: " + values.join(", "));
+    }
+
+
+    //<!--//jquery datatable grid-->
+    var table;
+
+    function GetContractAction(srchboxesin, srchboxesby, txtsearchtext) {
+        var tablecontent = '<table id="tblPCInfo" class="table table-bordered table-striped display nowrap" style="width:100%"><thead><tr>\
+<th>ID</th>\
+<th >ServiceArea</th>\
+<th>ContractNumber</th>\
+<th>ContractType</th>\
+<th>SupplierID</th>\
+<th>SupplierName</th>\
+<th>SupplierEmail</th>\
+<th>SupplierAddress</th>\
+</tr></thead><tbody></tbody></table>';
+        $("#tblUpdatePcInfo").html(tablecontent);
+
+        table = $('#tblPCInfo').dataTable({
+            clear: true,
+            destroy: true,
+            serverSide: true,
+            searching: false,
+            pageLength: 50,
+            lengthMenu: [[10, 25, 50, 100, 100000], [10, 25, 50, 100, "All"]],
+            autoFill: false,
+            "initComplete": function (settings, json) {
+                $(this.api().table().container()).find('input').attr('autocomplete', 'on');
+            },
+            "ajax": {
+                url: "/Home/GetContractActionSearchResultsnew",
+                type: "POST",
+                contentType: "application/json; charset=utf-8",
+                data: function (d) {
+                    var data = { data: d };
+                    //alert(JSON.stringify(data));
+                    // d.param1 = "test1" // Example: Value from an input field
+                    //d.param2 = $('#input2').val(); // Example: Another input field
+                    //d.param3 = 'staticValue';
+                    d.SearchIn = srchboxesin;
+                    d.SearchBy = srchboxesby;
+                    d.SearchValue = txtsearchtext;
+                    return JSON.stringify(data);
+                },
+                AutoWidth: false,
+                "dataSrc": function (json) {
+                    var data = json;
+
+                    json.draw = data.draw;
+                    json.recordsTotal = data.recordsTotal;
+                    json.recordsFiltered = data.recordsFiltered;
+                    //json.SearchIn = data.SearchIn;
+
+                    //json.SearchIn =  srchboxesin ;
+                    //json.SearchBy =  srchboxesby ;
+                    //json.SearchValue = txtsearchtext;
+                    json.data = JSON.parse(data.data);
+
+                    return json.data;
+                }
+            },
+            columnDefs: [
+                { width: "100px", targets: 0 }, // Set width for the first column
+                { width: "200px", targets: 1 }  // Set width for the second column
+            ],
+
+
+            "columns": [
+                {
+                    "data": "id", "width": "10px", "orderable": false, "name": "id", "width": "10%"
+                },
+
+                //{
+                //"data": "ServiceArea", "width": "15px", "orderable": false, "name": "m.LicNo", "render": function (data, type, row, meta) {
+                //return '<div style="text-align:center;">
+                //	<input type="checkbox" class="SelectedChk" id="' + row.LicNo + '" value="' + row.LicNo + '" class="filled-in chk-col-success" title="Select All"/>
+                //</div>';
+                //},
+                //"searchable": false
+                //},
+                { "data": "ServiceArea", "name": "ServiceArea", "searchable": false },
+
+                { "data": "ContractNumber", "name": "ContractNumber", "searchable": true },
+                { "data": "ContractType", "name": "ContractType", "searchable": false },
+                //{ "data": "BriefDescription", "name": "BriefDescription", "searchable": false },
+                //{ "data": "ExtendedDescription", "name": "ExtendedDescription", "searchable": false },
+                { "data": "SupplierID", "name": "SupplierID", "searchable": false },
+                {
+                    "data": "SupplierName", "name": "SupplierName", "searchable": false
+                },
+                { "data": "SupplierEmail", "name": "SupplierEmail", "searchable": false },
+                { "data": "SupplierAddress", "name": "SupplierAddress", "searchable": false }
+            ]
+        });
+
+
+    }
+    //$('[name="ancgettask"]').on('click', 'a', function (event) {
+    $(document).on('click', '[name="ancgettask"]', function (event) {
+        var TaskID = $(this).attr('id');
+
+        localStorage.setItem('TaskID', TaskID);
+
+    });
+
+    function getcontracts() {
+        var table = $('#contractsTable').DataTable({
+    serverSide: true,
+    processing: true,
+    ajax: {
+      url: '@Url.Action("GetContractsData","Home")',  // adjust controller name if different
+      type: 'POST'
+    },
+    columns: [
+      { data: 'id' },
+      { data: 'ServiceArea' },
+      { data: 'ContractNumber' },
+      { data: 'ContractType' },
+      { data: 'SupplierID' }
+      //{ data: 'SupplierName' },
+      //{ data: 'SupplierEmail' },
+      //{ data: 'SupplierAddress' }
+    ],
+    orderCellsTop: true,
+    paging: true,
+    ordering: true
+  });
+
+  $('#contractsTable thead tr:eq(1) th').each(function(i) {
+    $('input', this).on('keyup change clear', function() {
+      if (table.column(i).search() !== this.value) {
+        table
+          .column(i)
+          .search(this.value)
+          .draw();
+      }
+    });
+  });
+        // Toggle visibility based on checkbox
+        $('#columnVisibilityMenu').on('change', '.toggle-vis', function () {
+            var colIndex = $(this).data('colindex');
+            var visible = $(this).prop('checked');
+            table.column(colIndex).visible(visible);
+        });
+
+        // Select all functionality for "Show all"
+        $('#toggle-all').on('change', function () {
+            var isChecked = $(this).prop('checked');
+            $('#columnVisibilityMenu .toggle-vis').each(function () {
+                $(this).prop('checked', isChecked);
+                var colIndex = $(this).data('colindex');
+                table.column(colIndex).visible(isChecked);
+            });
+        });
+    }
+    function GetContractActiononload() {
+        var tablecontent = '<table id="tblPCInfo" class="table table-bordered table-striped display nowrap ContraAction" style="width:100%"><thead><tr>\
+<th>ID</th>\
+<th>Service Area</th>\
+<th>Contract Number</th>\
+<th>ContractType</th>\
+<th>Supplier ID</th>\
+</tr>\
+<tr>\
+<th><input type="text" placeholder="Search ID" /></th>\
+<th><input type="text" placeholder="Search Service Area" /></th>\
+<th><input type="text" placeholder="Search Contract Number" /></th>\
+<th><input type="text" placeholder="Search Contract Type" /></th>\
+<th><input type="text" placeholder="Search Supplier ID" /></th>\
+</tr>\
+</thead><tbody></tbody></table>';
+        $("#tblUpdatePcInfo").html(tablecontent);
+
+        var table = $('#tblPCInfo').DataTable({
+            clear: true,
+            destroy: true,
+            serverSide: true,
+            searching: false,
+            pageLength: 50,
+            lengthMenu: [[10, 25, 50, 100, 100000], [10, 25, 50, 100, "All"]],
+            autoFill: false,
+            initComplete: function (settings, json) {
+                $(this.api().table().container()).find('input').attr('autocomplete', 'on');
+            },
+            ajax: {
+                url: "/Home/GetContractsData",
+                type: "POST",
+                contentType: "application/json; charset=utf-8",
+                data: function (d) {
+                    return JSON.stringify({ data: d });
+                },
+                dataSrc: function (json) {
+                    json.draw = json.draw;
+                    json.recordsTotal = json.recordsTotal;
+                    json.recordsFiltered = json.recordsFiltered;
+                    json.data = JSON.parse(json.data);
+                    return json.data;
+                }
+            },
+            columnDefs: [
+                { width: "100px", targets: 0 },
+                { width: "200px", targets: 1 }
+            ],
+            columns: [
+                {
+                    data: "id", width: "10%", orderable: false, name: "id",
+                    render: function (data, type, row, meta) {
+                        return '<a class="d-inline-block fw-normal w-100 h-100 pe-auto" name="ancgettask" id="' + row.TaskID + '" href="/Home/CreateTask/?key1=' + row.TaskID + '">' + row.id + '</a>';
+                    }
+                },
+                { data: "ServiceArea", name: "ServiceArea", searchable: true },
+                { data: "ContractNumber", name: "ContractNumber", searchable: true },
+                { data: "ContractType", name: "ContractType", searchable: true },
+                { data: "SupplierID", name: "SupplierID", searchable: true }
+                //{ data: "SupplierName", name: "SupplierName", searchable: true },
+                //{ data: "SupplierEmail", name: "SupplierEmail", searchable: true },
+                //{ data: "SupplierAddress", name: "SupplierAddress", searchable: true }
+            ],
+            orderCellsTop: true,
+            paging: true,
+            ordering: true
+
+        });
+
+        // Apply the column search logic
+        $('#tblPCInfo thead tr:eq(1) th').each(function (i) {
+            $('input', this).on('keyup change clear', function () {
+                if (table.column(i).search() !== this.value) {
+                    table
+                        .column(i)
+                        .search(this.value)
+                        .draw();
+                }
+            });
+        });
+
+    }
+    function GetSearchParams(anchorText) {
+
+        $.ajax({
+            url: '/Home/GetSearchPrams', // Replace 'YourController' with your actual controller name
+            type: 'GET',
+            data: { ViewName: anchorText },
+            success: function (data) {
+
+
+                $('#dynamicContainer').empty();
+
+                $.each(data, function (index, item) {
+                    let div = $('<div>', {
+                        id: 'dynamicDiv' + index,
+                        class: 'myDivClass' // optional
+
+                    });
+                    //var div = $('<div></div>');
+                    var dropdown1 = $('<select></select>');
+                    dropdown1.empty();
+                    var dropdown2 = $('<select></select>');
+                    dropdown2.empty();
+                    var txtsearchval = $('<input type="text" id="txtSearchText"/>');
+                    txtsearchval.empty();
+                    // Append options to the dropdown
+                    div.attr('id', 'mydiv123');
+                    div.attr('class', 'rowDiv');
+                    dropdown1.attr('class', 'select');
+                    dropdown1.attr('name', 'srchboxesin');
+                    //alert(item.searchin)
+                    dropdown1.append($('<option></option>').val(item.searchin).text(item.searchin));
+
+                    dropdown2.attr('class', 'select');
+                    dropdown1.attr('name', 'srchboxesby');
+
+                    dropdown2.append($('<option></option>').val(item.searchby).text(item.searchby));
+
+
+                    txtsearchval.attr('class', 'select');
+                    txtsearchval.val(item.searchText);
+
+                    var addbutton = $('<button>➕</button>');
+                    addbutton.attr('class', 'btn btn-success mt-3');
+                    addbutton.attr('name', 'btnadd');
+
+                    var removebutton = $('<button>🗑️</button>');
+                    removebutton.attr('class', 'btn btn-danger mt-3');
+                    removebutton.attr('name', 'btnremove');
+
+                    var dropdown3 = $('<select><option>AND</option> <option>OR</option></select>');
+                    dropdown3.attr('class', 'dropdown');
+                    var break1 = $('<br>');
+
+                    div.append(dropdown1);
+                    div.append(dropdown2);
+                    div.append(txtsearchval);
+                    div.append(addbutton);
+                    div.append(removebutton);
+                    div.append(dropdown3);
+                    div.append(break1);
+                    $('#dynamicContainer').append(div);
+                    // $('#dynamicContainer').append(newSearchBox);
+
+                });
+            },
+            error: function () {
+                alert('Failed to load dropdown data.');
+            }
+        });
+    }
+    function GetuserdefinedView(viewname) {
+        var tablecontent = '<table id="tblPCInfo" class="table table-bordered table-striped display nowrap" style="width:100%"><thead><tr>\
+<th>ID</th>\
+<th >Servic eArea</th>\
+<th>Contract Number</th>\
+<th>ContractType</th>\
+<th>Supplier ID</th>\
+<th>Supplier Name</th>\
+<th>Supplier Email</th>\
+<th>Supplier Address</th>\
+</tr></thead><tbody></tbody></table>';
+        $("#tblUpdatePcInfo").html(tablecontent);
+
+        table = $('#tblPCInfo').dataTable({
+            clear: true,
+            destroy: true,
+            serverSide: true,
+            searching: false,
+            pageLength: 50,
+            lengthMenu: [[10, 25, 50, 100, 100000], [10, 25, 50, 100, "All"]],
+            autoFill: false,
+            "initComplete": function (settings, json) {
+                $(this.api().table().container()).find('input').attr('autocomplete', 'on');
+            },
+            "ajax": {
+                url: "/Home/GetVideDatils",
+                type: "POST",
+                contentType: "application/json; charset=utf-8",
+                data: function (d) {
+                    var data = { data: d };
+                    d.ViewName = viewname;
+                    return JSON.stringify(data);
+                },
+                AutoWidth: false,
+                "dataSrc": function (json) {
+                    var data = json;
+                    json.draw = data.draw;
+                    json.recordsTotal = data.recordsTotal;
+                    json.recordsFiltered = data.recordsFiltered;
+                    json.searchin = data.searchin;
+
+
+                    //json.SearchIn = data.SearchIn;
+
+                    //json.SearchIn =  srchboxesin ;
+                    //json.SearchBy =  srchboxesby ;
+                    //json.SearchValue = txtsearchtext;
+                    json.data = JSON.parse(data.data);
+                    return json.data;
+                }
+            },
+            columnDefs: [
+                { width: "100px", targets: 0 }, // Set width for the first column
+                { width: "200px", targets: 1 }  // Set width for the second column
+            ],
+
+
+            "columns": [
+                {
+                    "data": "id", "width": "10px", "orderable": false, "name": "id", "width": "10%"
+                },
+
+                //{
+                //"data": "ServiceArea", "width": "15px", "orderable": false, "name": "m.LicNo", "render": function (data, type, row, meta) {
+                //return '<div style="text-align:center;">
+                //	<input type="checkbox" class="SelectedChk" id="' + row.LicNo + '" value="' + row.LicNo + '" class="filled-in chk-col-success" title="Select All"/>
+                //</div>';
+                //},
+                //"searchable": false
+                //},
+                { "data": "ServiceArea", "name": "ServiceArea", "searchable": false },
+
+                { "data": "ContractNumber", "name": "ContractNumber", "searchable": true },
+                { "data": "ContractType", "name": "ContractType", "searchable": false },
+                //{ "data": "BriefDescription", "name": "BriefDescription", "searchable": false },
+                //{ "data": "ExtendedDescription", "name": "ExtendedDescription", "searchable": false },
+                { "data": "SupplierID", "name": "SupplierID", "searchable": false },
+                {
+                    "data": "SupplierName", "name": "SupplierName", "searchable": false
+                },
+                { "data": "SupplierEmail", "name": "SupplierEmail", "searchable": false },
+                { "data": "SupplierAddress", "name": "SupplierAddress", "searchable": false }
+            ]
+        });
+    }
+</script>
+
+
+@*<script>
+        $(function () {
+            $("#grid").pqGrid({
+                width: "auto",
+                height: 400,
+                title: "Sample Grid",
+                colModel: [
+                    { title: "id", dataIndx: "id", width: 100 },
+                    { title: "ServiceArea", dataIndx: "ServiceArea", width: 200 },
+                    { title: "ContractNumber", dataIndx: "ContractNumber", width: 100 }
+                ],
+                dataModel: {
+                    location: "remote",
+                    dataType: "JSON",
+                    method: "GET",
+                    url: "/Home/GetContractActionSearchResultsnew"
+                }
+            });
+        });
+    </script>*@
+
